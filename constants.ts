@@ -95,6 +95,11 @@ export const PRICING_DATA = {
       { size: "Small", normal: "RM45", peak: "RM55" },
       { size: "Medium", normal: "RM65", peak: "RM75" },
       { size: "Large", normal: "RM75", peak: "RM85" }
+    ],
+    fullGrooming: [
+      { size: "Small", normal: "RM100", peak: "RM110" },
+      { size: "Medium", normal: "RM140", peak: "RM150" },
+      { size: "Large", normal: "RM160", peak: "RM170" }
     ]
   },
   cats_rabbits: {
@@ -207,7 +212,7 @@ Monthly packages:
 - Dog Small: RM850 | Medium: RM1,250 | Large: RM1,650
 - Cat Standard: RM650 | Long-hair: RM850
 
-Add-ons: Grooming (bath+nail) Small RM45-55 / Medium RM65-75 / Large RM75-85 | Pick-up & drop-off RM20–40 | 1-on-1 premium care +RM30/day
+Add-ons: Basic Grooming (bath+nail) Small RM45-55 / Medium RM65-75 / Large RM75-85 | Full Grooming Small RM100-110 / Medium RM140-150 / Large RM160-170 | Pick-up & drop-off RM20–40 | 1-on-1 premium care +RM30/day
 
 Policies (keep brief):
 - Fully vaccinated pets only (proof required)

@@ -180,6 +180,17 @@ export const Pricing: React.FC = () => {
                                     columns={['Size', 'Normal', 'Peak']}
                                 />
                             </div>
+
+                            {/* Full Grooming */}
+                            <div className="max-w-2xl mx-auto">
+                                <PricingTable
+                                    title="Full Grooming"
+                                    subtitle="Premium Spa Experience"
+                                    data={PRICING_DATA.dogs.fullGrooming}
+                                    columns={['Size', 'Normal', 'Peak']}
+                                    highlight
+                                />
+                            </div>
                         </>
                     ) : (
                         <>
