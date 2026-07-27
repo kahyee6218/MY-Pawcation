@@ -179,6 +179,7 @@ export const CONTACT_INFO = {
   instagram: "https://www.instagram.com/mypawcation",
   xiaohongshu: "https://www.xiaohongshu.com/user/profile/67f11577000000000e01dc26",
   googleMaps: "https://www.google.com/maps/search/?api=1&query=My+Pawcation+Sri+Petaling",
+  googleReview: "https://g.page/r/CSgYPX3C0ksEEBM/review",
   website: "https://my-pawcation.vercel.app/"
 };
 

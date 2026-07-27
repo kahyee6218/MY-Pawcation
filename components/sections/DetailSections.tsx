@@ -24,7 +24,7 @@ export const Testimonials: React.FC = () => {
         <section id="reviews" className="py-10 bg-white scroll-mt-24 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionTitle title="Happy Tails" subtitle="WhatsApp Reviews" />
-                <div className="text-center -mt-5 mb-8">
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 -mt-5 mb-8">
                     <a
                         href={CONTACT_INFO.googleMaps}
                         target="_blank"
@@ -32,6 +32,14 @@ export const Testimonials: React.FC = () => {
                         className="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:text-brand-dark transition-colors"
                     >
                         Read our latest Google reviews <ExternalLink size={14} />
+                    </a>
+                    <a
+                        href={CONTACT_INFO.googleReview}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-bold text-brand-brown hover:text-brand-green transition-colors"
+                    >
+                        Share your experience on Google <ExternalLink size={14} />
                     </a>
                 </div>
 
