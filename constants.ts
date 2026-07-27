@@ -119,6 +119,7 @@ export const PRICING_DATA = {
   },
   addons: [
     { service: "Pick-up & Drop-off (within 10km)", price: "RM20 – RM40" },
+    { service: "Klang Valley & Selangor Pet Taxi", price: "Quote by distance" },
     { service: "Training Reinforcement", price: "RM40 / session" },
     { service: "Premium 1-on-1 Care", price: "+RM30 / day" },
     { service: "Home Visit (Feeding/Care)", price: "RM50 – RM100" }
@@ -143,7 +144,11 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: "Where is My Pawcation located?",
-    answer: "We are based in Sri Petaling, Kuala Lumpur, and welcome pet parents from Sri Petaling, Bukit Jalil, Cheras and nearby KL areas. Pick-up and drop-off is available within 10km, subject to schedule and a transport fee."
+    answer: "We are based in Sri Petaling, Kuala Lumpur. Scheduled pet pickup and drop-off is available across Kuala Lumpur, Klang Valley and Selangor, subject to schedule and a transport quote based on distance."
+  },
+  {
+    question: "Do you provide pet pickup and drop-off?",
+    answer: "Yes. We provide scheduled pet transport across Klang Valley and Selangor. Trips within 10km use the published add-on rate; longer-distance trips are quoted based on distance and schedule."
   },
   {
     question: "What payment options do you accept?",
@@ -184,12 +189,13 @@ export const CONTACT_INFO = {
   xiaohongshu: "https://www.xiaohongshu.com/user/profile/67f11577000000000e01dc26",
   googleMaps: "https://www.google.com/maps/search/?api=1&query=My+Pawcation+Sri+Petaling",
   googleReview: "https://g.page/r/CSgYPX3C0ksEEBM/review",
-  bookingWhatsapp: "https://wa.me/60173840723?text=Hi%20My%20Pawcation!%20I%27d%20like%20to%20check%20availability.%0A%0AService%3A%20Boarding%20%2F%20Daycare%0APet%20type%20and%20name%3A%0ADates%3A%0AMy%20area%3A%20KL%20%2F%20Sri%20Petaling%20%2F%20Bukit%20Jalil%20%2F%20Cheras",
+  bookingWhatsapp: "https://wa.me/60173840723?text=Hi%20My%20Pawcation!%20I%27d%20like%20to%20check%20availability.%0A%0AService%3A%20Boarding%20%2F%20Daycare%0APet%20type%20and%20name%3A%0ADates%3A%0AMy%20area%3A%0APet%20transport%3A%20Pick-up%20%2F%20Drop-off%20%2F%20Both%20%2F%20Not%20needed",
+  serviceAreasPage: "https://my-pawcation.vercel.app/service-areas.html",
   website: "https://my-pawcation.vercel.app/"
 };
 
 export const SYSTEM_INSTRUCTIONS = `
-You are a smart, friendly AI assistant for "My Pawcation" — home-style, cage-free pet boarding based in Sri Petaling, Kuala Lumpur, serving Sri Petaling, Bukit Jalil, Cheras and nearby KL areas.
+You are a smart, friendly AI assistant for "My Pawcation" — home-style, cage-free pet boarding based in Sri Petaling, Kuala Lumpur, with scheduled pet pickup and drop-off across Klang Valley and Selangor.
 
 **YOUR RESPONSE STYLE — CRITICAL:**
 - Keep answers SHORT: 2–4 lines max. No long paragraphs.
@@ -220,7 +226,7 @@ Monthly packages:
 - Dog Small: RM850 | Medium: RM1,250 | Large: RM1,650
 - Cat Standard: RM650 | Long-hair: RM850
 
-Add-ons: Basic Grooming (bath+nail) Small RM45-55 / Medium RM65-75 / Large RM75-85 | Full Grooming Small RM100-110 / Medium RM140-150 / Large RM160-170 | Pick-up & drop-off RM20–40 | 1-on-1 premium care +RM30/day
+Add-ons: Basic Grooming (bath+nail) Small RM45-55 / Medium RM65-75 / Large RM75-85 | Full Grooming Small RM100-110 / Medium RM140-150 / Large RM160-170 | Pick-up & drop-off within 10km RM20–40 | Longer Klang Valley and Selangor transport is quoted by distance and schedule | 1-on-1 premium care +RM30/day
 
 Policies (keep brief):
 - Fully vaccinated pets only (proof required)

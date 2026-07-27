@@ -12,6 +12,7 @@ const EMPTY_FORM = {
     petType: 'Dog',
     serviceType: 'Boarding',
     area: 'Kuala Lumpur',
+    transport: 'Not needed',
     checkIn: '',
     checkOut: '',
     message: ''
@@ -218,10 +219,29 @@ export const BookingForm: React.FC = () => {
                                             <option>Sri Petaling</option>
                                             <option>Bukit Jalil</option>
                                             <option>Cheras</option>
-                                            <option>Nearby area</option>
+                                            <option>Puchong</option>
+                                            <option>Seri Kembangan</option>
+                                            <option>Ampang</option>
+                                            <option>Petaling Jaya</option>
+                                            <option>Subang Jaya</option>
+                                            <option>Shah Alam</option>
+                                            <option>Klang</option>
+                                            <option>Kajang</option>
+                                            <option>Putrajaya / Cyberjaya</option>
+                                            <option>Other Klang Valley / Selangor area</option>
                                         </select>
                                     </Field>
                                 </div>
+
+                                <Field label="Pet transport">
+                                    <select name="transport" className="form-field bg-white" value={formData.transport} onChange={handleChange}>
+                                        <option>Not needed</option>
+                                        <option>Pick-up only</option>
+                                        <option>Drop-off only</option>
+                                        <option>Both pick-up and drop-off</option>
+                                    </select>
+                                    <span className="block text-xs text-stone-500 mt-1">Longer trips are quoted based on distance and schedule.</span>
+                                </Field>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <Field label="Start date *">

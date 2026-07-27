@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
               <span className="font-display font-bold text-lg">My Pawcation</span>
             </div>
             <p className="text-gray-300 mb-4 leading-relaxed text-xs">
-              Home-style boarding and daycare in Sri Petaling for pets from Kuala Lumpur, Bukit Jalil, Cheras and nearby areas.
+              Home-style boarding and daycare in Sri Petaling, with scheduled pet transport across Klang Valley and Selangor.
             </p>
             <div className="flex space-x-3">
               {CONTACT_INFO.instagram && (

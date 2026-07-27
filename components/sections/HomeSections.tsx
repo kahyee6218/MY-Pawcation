@@ -32,7 +32,7 @@ export const MainHero: React.FC = () => {
             </h1>
             <p className="text-lg md:text-2xl font-display font-bold text-brand-dark mt-3 opacity-90 flex items-center justify-center gap-2">
               <MapPin size={22} className="text-brand-green shrink-0" />
-              Based in Sri Petaling, near Bukit Jalil & Cheras
+              Sri Petaling stay, with pet transport across Klang Valley
             </p>
           </div>
 
@@ -40,7 +40,7 @@ export const MainHero: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-3 md:gap-6 text-base md:text-xl font-bold text-stone-800 bg-white/70 px-8 py-3 rounded-full backdrop-blur-md shadow-lg border border-white/50">
             <span className="flex items-center gap-2">Cage-Free</span>
             <span className="text-brand-green text-2xl">•</span>
-            <span className="flex items-center gap-2">Small Capacity</span>
+            <span className="flex items-center gap-2">Klang Valley Pickup</span>
             <span className="text-brand-green text-2xl">•</span>
             <span className="flex items-center gap-2">Daily Updates</span>
           </div>
@@ -320,28 +320,35 @@ export const LocalServiceArea: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
           <div>
             <SectionTitle
-              title="Pet Boarding for Kuala Lumpur Pet Parents"
+              title="Pet Boarding & Transport Across Klang Valley"
               subtitle="Our Service Area"
               centered={false}
             />
             <div className="space-y-4 text-stone-600 leading-relaxed">
               <p>
-                My Pawcation is based in Sri Petaling, Kuala Lumpur, with convenient access for pet
-                parents from Bukit Jalil, Cheras and surrounding KL neighbourhoods.
+                Your pet stays at our home-style Sri Petaling location. Scheduled pickup and drop-off
+                is available across Kuala Lumpur, Klang Valley and Selangor, including Bukit Jalil,
+                Cheras, Puchong, Seri Kembangan and Ampang.
               </p>
               <p>
                 Pets stay in a clean, cage-free home environment with limited capacity, familiar
-                routines and daily photo or video updates. Pick-up and drop-off is available within
-                10km, subject to schedule and a transport fee.
+                routines and daily photo or video updates. Trips within 10km use the published
+                transport rate; longer trips are quoted based on distance and schedule.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 mt-7">
-              {['Kuala Lumpur', 'Sri Petaling', 'Bukit Jalil', 'Cheras'].map((area) => (
+              {['Kuala Lumpur', 'Sri Petaling', 'Bukit Jalil', 'Cheras', 'Puchong', 'Seri Kembangan', 'Ampang', 'Petaling Jaya', 'Subang Jaya', 'Shah Alam', 'Klang', 'Kajang'].map((area) => (
                 <span key={area} className="px-4 py-2 rounded-full bg-brand-cream border border-brand-sand text-sm font-bold text-brand-dark">
                   {area}
                 </span>
               ))}
             </div>
+            <a
+              href="/service-areas.html"
+              className="inline-flex items-center gap-2 mt-7 font-bold text-brand-green hover:text-brand-dark transition-colors"
+            >
+              View transport coverage and how it works <ExternalLink size={16} />
+            </a>
           </div>
 
           <div className="grid gap-4">
@@ -363,8 +370,8 @@ export const LocalServiceArea: React.FC = () => {
                 <Car size={24} />
               </div>
               <div>
-                <h3 className="font-display font-extrabold text-xl text-brand-dark">Pet Taxi Available</h3>
-                <p className="text-sm text-stone-600 mt-1">Ask about pick-up and drop-off within 10km when booking.</p>
+                <h3 className="font-display font-extrabold text-xl text-brand-dark">Klang Valley & Selangor Pet Taxi</h3>
+                <p className="text-sm text-stone-600 mt-1">Scheduled pickup and drop-off is available, with longer trips quoted by distance.</p>
               </div>
             </Card>
 
