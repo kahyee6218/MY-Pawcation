@@ -137,17 +137,24 @@ export const Footer: React.FC = () => {
             <ul className="space-y-3 text-xs mb-4">
               <li className="flex items-start gap-2 text-gray-300">
                 <MapPin className="shrink-0 text-brand-green" size={16} />
-                <span>{CONTACT_INFO.address.split(',').map((part, i) => (
+                <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="hover:text-brand-sand transition-colors">
+                  {CONTACT_INFO.address.split(',').map((part, i) => (
                   <span key={i} className="block">{part.trim()}{i < CONTACT_INFO.address.split(',').length - 1 ? ',' : ''}</span>
-                ))}</span>
+                  ))}
+                </a>
               </li>
               <li className="flex items-center gap-2 text-gray-300">
                 <Phone className="shrink-0 text-brand-green" size={16} />
-                <span>{CONTACT_INFO.whatsapp}</span>
+                <a href="tel:+60173840723" className="hover:text-brand-sand transition-colors">{CONTACT_INFO.whatsapp}</a>
               </li>
               <li className="flex items-center gap-2 text-gray-300">
                 <Mail className="shrink-0 text-brand-green" size={16} />
-                <span>{CONTACT_INFO.email}</span>
+                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-brand-sand transition-colors">{CONTACT_INFO.email}</a>
+              </li>
+              <li>
+                <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="text-brand-sand hover:text-white transition-colors font-bold">
+                  Google Business Profile & Reviews
+                </a>
               </li>
             </ul>
             {/* Small Google Map */}
@@ -185,8 +192,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-white/10 mt-8 pt-6 text-center text-gray-400 text-[10px]">
-          <p>&copy; {new Date().getFullYear()} My Pawcation Enterprise (0012345-X). All rights reserved.</p>
-          <p className="mt-2 text-[8px] opacity-30">Site Refined: 2026-02-12 14:15:00</p>
+          <p>&copy; {new Date().getFullYear()} My Pawcation. All rights reserved.</p>
         </div>
       </div>
     </footer>

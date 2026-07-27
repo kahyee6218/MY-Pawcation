@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { ArrowRight, CheckCircle, Clock, Check, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle, Clock, Check, ShieldCheck, MapPin, Car, Star, ExternalLink } from 'lucide-react';
 import { Button, SectionTitle, Card } from '../ui/Elements';
-import { WHY_CHOOSE_US, DAILY_ROUTINE, HYGIENE_SOP } from '../../constants';
+import { WHY_CHOOSE_US, DAILY_ROUTINE, HYGIENE_SOP, CONTACT_INFO } from '../../constants';
 
 export const MainHero: React.FC = () => {
   return (
@@ -27,11 +27,11 @@ export const MainHero: React.FC = () => {
 
           {/* Main Title */}
           <div className="animate-fade-in-up">
-            <h1 className="text-5xl md:text-7xl font-display font-extrabold text-brand-dark tracking-tight leading-tight">
-              My Pawcation
+            <h1 className="text-4xl md:text-6xl font-display font-extrabold text-brand-dark tracking-tight leading-tight">
+              Home-Style Pet Boarding Near Cheras, KL
             </h1>
-            <p className="text-2xl md:text-4xl font-display font-bold text-brand-dark mt-2 opacity-90">
-              Home-Style Pet Boarding
+            <p className="text-xl md:text-3xl font-display font-bold text-brand-dark mt-3 opacity-90">
+              My Pawcation in Sri Petaling
             </p>
           </div>
 
@@ -240,6 +240,81 @@ export const HowItWorks: React.FC = () => {
           <a href="https://wa.me/60173840723" target="_blank" rel="noopener noreferrer">
             <Button variant="primary" size="lg">Contact to Book Now</Button>
           </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export const LocalServiceArea: React.FC = () => {
+  return (
+    <section id="service-area" className="py-14 bg-white scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
+          <div>
+            <SectionTitle
+              title="Home Boarding for Cheras & South KL Pet Parents"
+              subtitle="Our Service Area"
+              centered={false}
+            />
+            <div className="space-y-4 text-stone-600 leading-relaxed">
+              <p>
+                Looking for calm, home-style pet boarding near Cheras? My Pawcation is based in
+                Sri Petaling, with convenient access for pet parents from Cheras, Bukit Jalil,
+                Kuchai Lama, OUG and Old Klang Road.
+              </p>
+              <p>
+                Pets stay in a clean, cage-free home environment with limited capacity, familiar
+                routines and daily photo or video updates. Pick-up and drop-off is available within
+                10km, subject to schedule and a transport fee.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 mt-7">
+              {['Cheras', 'Sri Petaling', 'Bukit Jalil', 'Kuchai Lama', 'OUG', 'Old Klang Road'].map((area) => (
+                <span key={area} className="px-4 py-2 rounded-full bg-brand-cream border border-brand-sand text-sm font-bold text-brand-dark">
+                  {area}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            <Card className="p-6 flex gap-4 items-start">
+              <div className="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                <MapPin size={24} />
+              </div>
+              <div>
+                <h3 className="font-display font-extrabold text-xl text-brand-dark">Sri Petaling Location</h3>
+                <p className="text-sm text-stone-600 mt-1">Visit by appointment at Endah Regal Condominium.</p>
+                <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-brand-green hover:text-brand-dark">
+                  View on Google Maps <ExternalLink size={14} />
+                </a>
+              </div>
+            </Card>
+
+            <Card className="p-6 flex gap-4 items-start">
+              <div className="w-12 h-12 rounded-xl bg-brand-accent/15 text-brand-brown flex items-center justify-center shrink-0">
+                <Car size={24} />
+              </div>
+              <div>
+                <h3 className="font-display font-extrabold text-xl text-brand-dark">Pet Taxi Available</h3>
+                <p className="text-sm text-stone-600 mt-1">Ask about pick-up and drop-off within 10km when booking.</p>
+              </div>
+            </Card>
+
+            <Card className="p-6 flex gap-4 items-start">
+              <div className="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                <Star size={24} fill="currentColor" />
+              </div>
+              <div>
+                <h3 className="font-display font-extrabold text-xl text-brand-dark">Trusted by Local Pet Parents</h3>
+                <p className="text-sm text-stone-600 mt-1">Read recent customer feedback on our verified Google profile.</p>
+                <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-brand-green hover:text-brand-dark">
+                  Read Google reviews <ExternalLink size={14} />
+                </a>
+              </div>
+            </Card>
+          </div>
         </div>
       </div>
     </section>

@@ -28,7 +28,6 @@ The official website for **My Pawcation**, migrated and refined for production. 
    ```
 
 ## 📍 Location & Contact
-- **Address:** No. 5, Jalan Badam 5, Taman Rakyat, Cheras, 56100 Kuala Lumpur
-- **WhatsApp:** +60 12-345 6789
-- **Email:** hello@mypawcation.com
-
+- **Address:** Endah Regal Condominium, Jalan 1/149e, Sri Petaling, 57000 Kuala Lumpur
+- **WhatsApp:** +60 17-384 0723
+- **Email:** csmypawcation@gmail.com

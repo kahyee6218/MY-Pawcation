@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Star, Plus, Minus, Check, Dog, Cat, Scissors, Home, Info, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Star, Plus, Minus, Check, Dog, Cat, Scissors, Home, Info, Search, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { SectionTitle, Card } from '../ui/Elements';
-import { TESTIMONIALS, FAQS, PRICING_DATA } from '../../constants';
+import { TESTIMONIALS, FAQS, PRICING_DATA, CONTACT_INFO } from '../../constants';
 
 export const Testimonials: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -24,6 +24,16 @@ export const Testimonials: React.FC = () => {
         <section id="reviews" className="py-10 bg-white scroll-mt-24 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionTitle title="Happy Tails" subtitle="WhatsApp Reviews" />
+                <div className="text-center -mt-5 mb-8">
+                    <a
+                        href={CONTACT_INFO.googleMaps}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:text-brand-dark transition-colors"
+                    >
+                        Read our latest Google reviews <ExternalLink size={14} />
+                    </a>
+                </div>
 
                 <div className="relative group max-w-4xl mx-auto">
                     {/* Carousel Viewport */}

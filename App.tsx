@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Navbar, Footer } from './components/ui/Layout';
-import { MainHero, AboutPreview, WhyChooseUs, DailyRoutine, HowItWorks } from './components/sections/HomeSections';
+import { MainHero, AboutPreview, WhyChooseUs, DailyRoutine, HowItWorks, LocalServiceArea } from './components/sections/HomeSections';
 import { Testimonials, Pricing, FAQ } from './components/sections/DetailSections';
 import { InstagramFeed } from './components/sections/InstagramFeed';
 import { BookingForm } from './components/sections/BookingForm';
@@ -19,6 +19,7 @@ function App() {
         <WhyChooseUs />
         <DailyRoutine />
         <HowItWorks />
+        <LocalServiceArea />
         <Testimonials />
         <InstagramFeed />
         <Pricing />

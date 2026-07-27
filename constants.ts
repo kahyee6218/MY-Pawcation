@@ -21,6 +21,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Why Us', href: '#why-us' },
+  { label: 'Areas', href: '#service-area' },
   { label: 'Routine', href: '#routine' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
@@ -177,6 +178,7 @@ export const CONTACT_INFO = {
   facebook: "https://www.facebook.com/mypawcation",
   instagram: "https://www.instagram.com/mypawcation",
   xiaohongshu: "https://www.xiaohongshu.com/user/profile/67f11577000000000e01dc26",
+  googleMaps: "https://www.google.com/maps/search/?api=1&query=My+Pawcation+Sri+Petaling",
   website: "https://my-pawcation.vercel.app/"
 };
 

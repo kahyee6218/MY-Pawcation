@@ -208,7 +208,7 @@ export const BookingForm: React.FC = () => {
                                                 name="phone"
                                                 required
                                                 className={`w-full px-4 py-2 rounded-xl border ${errors.phone ? 'border-red-500 focus:border-red-500 focus:ring-red-200' : 'border-gray-200 focus:border-brand-teal focus:ring-brand-teal/20'} focus:ring-2 outline-none transition-all`}
-                                                placeholder="(555) 123-4567"
+                                                placeholder="e.g. +60 12-345 6789"
                                                 value={formData.phone}
                                                 onChange={handleChange}
                                             />
