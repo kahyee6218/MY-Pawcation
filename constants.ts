@@ -21,8 +21,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Why Us', href: '#why-us' },
+  { label: 'Experience', href: '#guest-experience' },
   { label: 'Areas', href: '#service-area' },
-  { label: 'Routine', href: '#routine' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ];
@@ -142,11 +142,15 @@ export const FAQS: FaqItem[] = [
     answer: "You can book by contacting us via PM or WhatsApp. Once dates are confirmed, you can pay a 50% deposit or 100% full payment to secure your slot."
   },
   {
+    question: "Where is My Pawcation located?",
+    answer: "We are based in Sri Petaling, Kuala Lumpur, and welcome pet parents from Sri Petaling, Bukit Jalil, Cheras and nearby KL areas. Pick-up and drop-off is available within 10km, subject to schedule and a transport fee."
+  },
+  {
     question: "What payment options do you accept?",
     answer: "We accept 50% upfront (balance at check-out) or 100% upfront at the time of booking."
   },
   {
-    question: "What remain check-in/out times?",
+    question: "What are the check-in and check-out times?",
     answer: "Check-in: From 2:00 PM onwards. Check-out: By 12:00 PM (noon). Early/late requests subject to availability and charges."
   },
   {
@@ -180,11 +184,12 @@ export const CONTACT_INFO = {
   xiaohongshu: "https://www.xiaohongshu.com/user/profile/67f11577000000000e01dc26",
   googleMaps: "https://www.google.com/maps/search/?api=1&query=My+Pawcation+Sri+Petaling",
   googleReview: "https://g.page/r/CSgYPX3C0ksEEBM/review",
+  bookingWhatsapp: "https://wa.me/60173840723?text=Hi%20My%20Pawcation!%20I%27d%20like%20to%20check%20availability.%0A%0AService%3A%20Boarding%20%2F%20Daycare%0APet%20type%20and%20name%3A%0ADates%3A%0AMy%20area%3A%20KL%20%2F%20Sri%20Petaling%20%2F%20Bukit%20Jalil%20%2F%20Cheras",
   website: "https://my-pawcation.vercel.app/"
 };
 
 export const SYSTEM_INSTRUCTIONS = `
-You are a smart, friendly AI assistant for "My Pawcation" — a home-style, cage-free pet boarding in KL/PJ/Subang/Cheras/Puchong.
+You are a smart, friendly AI assistant for "My Pawcation" — home-style, cage-free pet boarding based in Sri Petaling, Kuala Lumpur, serving Sri Petaling, Bukit Jalil, Cheras and nearby KL areas.
 
 **YOUR RESPONSE STYLE — CRITICAL:**
 - Keep answers SHORT: 2–4 lines max. No long paragraphs.

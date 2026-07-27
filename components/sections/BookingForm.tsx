@@ -1,273 +1,297 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Send, Calendar, Dog, User, AlertCircle } from 'lucide-react';
-import { Button, SectionTitle, Card } from '../ui/Elements';
+import { AlertCircle, Camera, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Button, Card } from '../ui/Elements';
+import { CONTACT_INFO } from '../../constants';
+
+const EMPTY_FORM = {
+    name: '',
+    email: '',
+    phone: '',
+    petName: '',
+    petType: 'Dog',
+    serviceType: 'Boarding',
+    area: 'Kuala Lumpur',
+    checkIn: '',
+    checkOut: '',
+    message: ''
+};
 
 export const BookingForm: React.FC = () => {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        phone: '',
-        dogName: '',
-        serviceType: 'Boarding',
-        checkIn: '',
-        message: ''
-    });
-
+    const [formData, setFormData] = useState(EMPTY_FORM);
     const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
+    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
+        setFormData(previous => ({ ...previous, [name]: value }));
 
-        // Clear specific error when user types
         if (errors[name as keyof typeof errors]) {
-            setErrors(prev => ({ ...prev, [name]: undefined }));
+            setErrors(previous => ({ ...previous, [name]: undefined }));
         }
     };
 
     const validateForm = (): boolean => {
         const newErrors: { email?: string; phone?: string } = {};
-        let isValid = true;
-
-        // Email validation
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!formData.email || !emailRegex.test(formData.email)) {
-            newErrors.email = "Please enter a valid email address.";
-            isValid = false;
-        }
-
-        // Phone validation
-        // Remove non-digit chars to check length
         const phoneDigits = formData.phone.replace(/\D/g, '');
-        // Allow digits, spaces, dashes, parentheses, plus sign
         const phoneCharRegex = /^[0-9\s\-()+]*$/;
 
+        if (formData.email && !emailRegex.test(formData.email)) {
+            newErrors.email = 'Please enter a valid email address.';
+        }
+
         if (!formData.phone) {
-            // Required field handled by HTML 'required', but good to double check
-            newErrors.phone = "Phone number is required.";
-            isValid = false;
-        } else if (!phoneCharRegex.test(formData.phone)) {
-            newErrors.phone = "Phone number contains invalid characters.";
-            isValid = false;
-        } else if (phoneDigits.length < 9 || phoneDigits.length > 15) {
-            newErrors.phone = "Please enter a valid phone number (9-15 digits).";
-            isValid = false;
+            newErrors.phone = 'WhatsApp number is required.';
+        } else if (!phoneCharRegex.test(formData.phone) || phoneDigits.length < 9 || phoneDigits.length > 15) {
+            newErrors.phone = 'Please enter a valid phone number (9-15 digits).';
         }
 
         setErrors(newErrors);
-        return isValid;
+        return Object.keys(newErrors).length === 0;
     };
-
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (validateForm()) {
-            setStatus('loading');
-            try {
-                const response = await fetch("https://formspree.io/f/xaqqvkwa", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(formData),
-                });
+        if (!validateForm()) return;
 
-                if (response.ok) {
-                    setStatus('success');
-                    setFormData({
-                        name: '',
-                        email: '',
-                        phone: '',
-                        dogName: '',
-                        serviceType: 'Boarding',
-                        checkIn: '',
-                        message: ''
-                    });
-                } else {
-                    setStatus('error');
-                }
-            } catch (err) {
-                setStatus('error');
-            }
+        setStatus('loading');
+        try {
+            const response = await fetch('https://formspree.io/f/xaqqvkwa', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            setStatus(response.ok ? 'success' : 'error');
+        } catch {
+            setStatus('error');
         }
+    };
+
+    const resetForm = () => {
+        setFormData(EMPTY_FORM);
+        setErrors({});
+        setStatus('idle');
     };
 
     if (status === 'success') {
         return (
-            <section id="booking" className="py-12 bg-white scroll-mt-24">
+            <section id="booking" className="py-14 bg-white scroll-mt-24">
                 <div className="max-w-4xl mx-auto px-4">
-                    <Card className="p-10 text-center space-y-6 border-2 border-brand-green">
+                    <Card className="p-8 md:p-12 text-center space-y-6 border-2 border-brand-green">
                         <div className="w-20 h-20 bg-brand-green/10 text-brand-green rounded-full flex items-center justify-center mx-auto text-4xl">
                             ✓
                         </div>
-                        <h2 className="text-3xl font-display font-extrabold text-brand-brown">Booking Request Sent!</h2>
-                        <p className="text-stone-600 text-lg">
-                            Thank you for choosing My Pawcation. We've received your request for <strong>{formData.dogName}</strong> and will contact you via WhatsApp or email within 24 hours to confirm availability.
+                        <p className="text-sm font-bold uppercase tracking-widest text-brand-green">Enquiry received</p>
+                        <h2 className="text-3xl font-display font-extrabold text-brand-brown">
+                            We have the details for {formData.petName}
+                        </h2>
+                        <p className="text-stone-600 text-lg max-w-2xl mx-auto">
+                            We will contact you to confirm suitability, availability and the next steps. Your slot is only secured after confirmation and payment.
                         </p>
-                        <Button variant="outline" onClick={() => setStatus('idle')}>Send Another Request</Button>
+                        <div className="flex flex-col sm:flex-row justify-center gap-3">
+                            <a href={CONTACT_INFO.bookingWhatsapp} target="_blank" rel="noopener noreferrer">
+                                <Button variant="primary">Continue on WhatsApp</Button>
+                            </a>
+                            <Button variant="outline" onClick={resetForm}>Send Another Request</Button>
+                        </div>
                     </Card>
                 </div>
             </section>
-        )
+        );
     }
 
     return (
-        <section id="booking" className="py-12 bg-brand-cream relative scroll-mt-24">
+        <section id="booking" className="py-14 bg-brand-cream relative scroll-mt-24">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-brand-brown rounded-[2.5rem] p-6 md:p-10 shadow-2xl overflow-hidden relative">
-                    {/* Background pattern */}
                     <div className="absolute top-0 right-0 w-96 h-96 bg-brand-green/20 rounded-full blur-3xl -mr-32 -mt-32"></div>
                     <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-accent/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10 items-center">
-                        <div className="text-white space-y-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 relative z-10 items-center">
+                        <div className="text-white space-y-7">
                             <div>
                                 <span className="inline-block py-1 px-4 rounded-full bg-brand-accent/20 text-brand-accent text-sm font-bold uppercase tracking-widest mb-4">
-                                    Reservations
+                                    Availability Enquiry
                                 </span>
-                                <h2 className="text-5xl font-display font-extrabold mb-6 leading-tight">Ready for a <br /><span className="text-brand-accent">Pawcation?</span></h2>
-                                <p className="text-brand-cream/80 text-xl leading-relaxed">
-                                    Give your dog the vacation they deserve. Fill out the form and we'll handle the rest. We usually reply within a few hours.
+                                <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-5 leading-tight">
+                                    Start with a request, <span className="text-brand-accent">not a commitment.</span>
+                                </h2>
+                                <p className="text-brand-cream/80 text-lg leading-relaxed">
+                                    Tell us who is staying and when. We will check the details before confirming a suitable slot.
                                 </p>
                             </div>
 
-                            <div className="space-y-6">
-                                <div className="flex items-center gap-5 bg-white/5 p-6 rounded-2xl backdrop-blur-md border border-white/10">
-                                    <div className="bg-brand-accent text-brand-brown p-3 rounded-xl"><User size={24} /></div>
-                                    <div>
-                                        <p className="font-bold text-lg text-white">New Guests Welcome</p>
-                                        <p className="text-sm text-brand-cream/60">First-time boarding gets a complimentary treat pack!</p>
-                                    </div>
+                            <div className="space-y-3">
+                                <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                                    <MessageCircle className="text-brand-accent shrink-0" size={23} />
+                                    <p className="text-sm text-brand-cream/80"><strong className="text-white">No payment now.</strong> This form only checks availability.</p>
                                 </div>
-                                <div className="flex items-center gap-5 bg-white/5 p-6 rounded-2xl backdrop-blur-md border border-white/10">
-                                    <div className="bg-brand-green text-white p-3 rounded-xl"><Calendar size={24} /></div>
-                                    <div>
-                                        <p className="font-bold text-lg text-white">Instant Notifications</p>
-                                        <p className="text-sm text-brand-cream/60">Get confirmed via WhatsApp for faster communication.</p>
-                                    </div>
+                                <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                                    <ShieldCheck className="text-brand-accent shrink-0" size={23} />
+                                    <p className="text-sm text-brand-cream/80"><strong className="text-white">Vaccination proof required</strong> before or during check-in.</p>
+                                </div>
+                                <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+                                    <Camera className="text-brand-accent shrink-0" size={23} />
+                                    <p className="text-sm text-brand-cream/80"><strong className="text-white">Daily updates</strong> help you stay connected.</p>
                                 </div>
                             </div>
+
+                            <a
+                                href={CONTACT_INFO.bookingWhatsapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 font-bold text-brand-accent hover:text-white transition-colors"
+                            >
+                                Prefer WhatsApp? Start a pre-filled enquiry <MessageCircle size={18} />
+                            </a>
                         </div>
 
                         <div className="bg-white rounded-3xl p-6 md:p-8 shadow-lg">
-                            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                            <div className="mb-6">
+                                <p className="text-xs font-bold uppercase tracking-widest text-brand-green">Tell us the essentials</p>
+                                <h3 className="text-2xl font-display font-extrabold text-brand-dark mt-2">Check a suitable slot</h3>
+                                <p className="text-sm text-stone-500 mt-1">Fields marked * are required.</p>
+                            </div>
+
+                            <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-1">Your Name</label>
+                                    <Field label="Your name *">
                                         <input
                                             type="text"
                                             name="name"
                                             required
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 outline-none transition-all"
-                                            placeholder="John Doe"
+                                            className="form-field"
+                                            placeholder="Your name"
                                             value={formData.name}
                                             onChange={handleChange}
                                         />
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-1">Dog's Name</label>
+                                    </Field>
+                                    <Field label="WhatsApp number *" error={errors.phone}>
                                         <input
-                                            type="text"
-                                            name="dogName"
+                                            type="tel"
+                                            name="phone"
                                             required
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 outline-none transition-all"
-                                            placeholder="Buddy"
-                                            value={formData.dogName}
+                                            className={`form-field ${errors.phone ? 'border-red-500' : ''}`}
+                                            placeholder="e.g. +60 12-345 6789"
+                                            value={formData.phone}
                                             onChange={handleChange}
                                         />
-                                    </div>
+                                    </Field>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-1">Email</label>
-                                        <div className="relative">
-                                            <input
-                                                type="email"
-                                                name="email"
-                                                required
-                                                className={`w-full px-4 py-2 rounded-xl border ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-200' : 'border-gray-200 focus:border-brand-teal focus:ring-brand-teal/20'} focus:ring-2 outline-none transition-all`}
-                                                placeholder="john@example.com"
-                                                value={formData.email}
-                                                onChange={handleChange}
-                                            />
-                                            {errors.email && (
-                                                <div className="absolute right-3 top-2.5 text-red-500">
-                                                    <AlertCircle size={18} />
-                                                </div>
-                                            )}
-                                        </div>
-                                        {errors.email && <p className="text-red-500 text-xs mt-1 font-medium ml-1">{errors.email}</p>}
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-1">Phone</label>
-                                        <div className="relative">
-                                            <input
-                                                type="tel"
-                                                name="phone"
-                                                required
-                                                className={`w-full px-4 py-2 rounded-xl border ${errors.phone ? 'border-red-500 focus:border-red-500 focus:ring-red-200' : 'border-gray-200 focus:border-brand-teal focus:ring-brand-teal/20'} focus:ring-2 outline-none transition-all`}
-                                                placeholder="e.g. +60 12-345 6789"
-                                                value={formData.phone}
-                                                onChange={handleChange}
-                                            />
-                                            {errors.phone && (
-                                                <div className="absolute right-3 top-2.5 text-red-500">
-                                                    <AlertCircle size={18} />
-                                                </div>
-                                            )}
-                                        </div>
-                                        {errors.phone && <p className="text-red-500 text-xs mt-1 font-medium ml-1">{errors.phone}</p>}
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-1">Service</label>
-                                        <select
-                                            name="serviceType"
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 outline-none transition-all bg-white"
-                                            value={formData.serviceType}
+                                    <Field label="Pet's name *">
+                                        <input
+                                            type="text"
+                                            name="petName"
+                                            required
+                                            className="form-field"
+                                            placeholder="Pet's name"
+                                            value={formData.petName}
                                             onChange={handleChange}
-                                        >
+                                        />
+                                    </Field>
+                                    <Field label="Pet type *">
+                                        <select name="petType" className="form-field bg-white" value={formData.petType} onChange={handleChange}>
+                                            <option>Dog</option>
+                                            <option>Cat</option>
+                                            <option>Rabbit</option>
+                                        </select>
+                                    </Field>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <Field label="Service *">
+                                        <select name="serviceType" className="form-field bg-white" value={formData.serviceType} onChange={handleChange}>
                                             <option>Boarding</option>
                                             <option>Daycare</option>
                                             <option>Grooming</option>
-                                            <option>Training</option>
+                                            <option>Home visit</option>
                                         </select>
-                                    </div>
-                                    <div>
-                                        <label className="block text-sm font-bold text-gray-700 mb-1">Desired Date</label>
-                                        <input
-                                            type="date"
-                                            name="checkIn"
-                                            required
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 outline-none transition-all"
-                                            value={formData.checkIn}
-                                            onChange={handleChange}
-                                        />
-                                    </div>
+                                    </Field>
+                                    <Field label="Your area *">
+                                        <select name="area" className="form-field bg-white" value={formData.area} onChange={handleChange}>
+                                            <option>Kuala Lumpur</option>
+                                            <option>Sri Petaling</option>
+                                            <option>Bukit Jalil</option>
+                                            <option>Cheras</option>
+                                            <option>Nearby area</option>
+                                        </select>
+                                    </Field>
                                 </div>
 
-                                <div>
-                                    <label className="block text-sm font-bold text-gray-700 mb-1">Message / Special Needs</label>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <Field label="Start date *">
+                                        <input type="date" name="checkIn" required className="form-field" value={formData.checkIn} onChange={handleChange} />
+                                    </Field>
+                                    <Field label="End date">
+                                        <input type="date" name="checkOut" className="form-field" value={formData.checkOut} onChange={handleChange} />
+                                    </Field>
+                                </div>
+
+                                <Field label="Email (optional)" error={errors.email}>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        className={`form-field ${errors.email ? 'border-red-500' : ''}`}
+                                        placeholder="you@example.com"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                    />
+                                </Field>
+
+                                <Field label="Care needs or questions">
                                     <textarea
                                         name="message"
                                         rows={3}
-                                        className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 outline-none transition-all"
-                                        placeholder="Tell us a bit about your dog..."
+                                        className="form-field"
+                                        placeholder="Breed, weight, routine, medication, temperament or transport needs"
                                         value={formData.message}
                                         onChange={handleChange}
                                     ></textarea>
-                                </div>
+                                </Field>
 
-                                <Button type="submit" fullWidth size="lg">Send Request</Button>
+                                {status === 'error' && (
+                                    <p className="flex items-center gap-2 text-sm font-bold text-red-600" role="alert">
+                                        <AlertCircle size={17} /> The request could not be sent. Please use WhatsApp instead.
+                                    </p>
+                                )}
+
+                                <Button type="submit" fullWidth size="lg" disabled={status === 'loading'}>
+                                    {status === 'loading' ? 'Sending...' : 'Check Availability'}
+                                </Button>
+                                <p className="text-xs text-center text-stone-500">Submitting does not confirm a booking or charge you.</p>
                             </form>
                         </div>
                     </div>
                 </div>
             </div>
+            <style>{`
+                .form-field {
+                    width: 100%;
+                    border-radius: 0.75rem;
+                    border-width: 1px;
+                    border-color: rgb(229 231 235);
+                    padding: 0.7rem 1rem;
+                    outline: none;
+                    transition: border-color 150ms, box-shadow 150ms;
+                }
+                .form-field:focus {
+                    border-color: #7CB342;
+                    box-shadow: 0 0 0 3px rgba(124, 179, 66, 0.16);
+                }
+            `}</style>
         </section>
     );
 };
+
+const Field: React.FC<{ label: string; error?: string; children: React.ReactNode }> = ({ label, error, children }) => (
+    <label className="block">
+        <span className="block text-sm font-bold text-gray-700 mb-1">{label}</span>
+        {children}
+        {error && <span className="block text-red-500 text-xs mt-1 font-medium">{error}</span>}
+    </label>
+);

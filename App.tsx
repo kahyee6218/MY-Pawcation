@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Navbar, Footer } from './components/ui/Layout';
-import { MainHero, AboutPreview, WhyChooseUs, DailyRoutine, HowItWorks, LocalServiceArea } from './components/sections/HomeSections';
+import { Navbar, Footer, MobileBookingBar } from './components/ui/Layout';
+import { MainHero, AboutPreview, WhyChooseUs, DailyRoutine, HowItWorks, GuestExperience, LocalServiceArea } from './components/sections/HomeSections';
 import { Testimonials, Pricing, FAQ } from './components/sections/DetailSections';
 import { InstagramFeed } from './components/sections/InstagramFeed';
 import { BookingForm } from './components/sections/BookingForm';
@@ -10,13 +10,14 @@ import { ChatBot } from './components/ui/ChatBot';
 
 function App() {
   return (
-    <div className="font-sans antialiased text-brand-brown bg-brand-cream selection:bg-brand-green selection:text-white flex flex-col min-h-screen">
+    <div className="font-sans antialiased text-brand-brown bg-brand-cream selection:bg-brand-green selection:text-white flex flex-col min-h-screen pb-20 md:pb-0">
       <Navbar />
 
       <main className="flex-grow">
         <MainHero />
         <AboutPreview />
         <WhyChooseUs />
+        <GuestExperience />
         <DailyRoutine />
         <HowItWorks />
         <LocalServiceArea />
@@ -31,6 +32,7 @@ function App() {
 
       {/* Intelligent AI ChatBot */}
       <ChatBot />
+      <MobileBookingBar />
     </div>
   );
 }

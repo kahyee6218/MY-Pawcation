@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState, useEffect } from 'react';
-import { Menu, X, Instagram, Facebook, Phone, Mail, MapPin } from 'lucide-react';
+import { Menu, X, Instagram, Facebook, Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { NAV_ITEMS, CONTACT_INFO } from '../../constants';
 import { Button } from './Elements';
 
@@ -46,8 +46,8 @@ export const Navbar: React.FC = () => {
                 {item.label}
               </a>
             ))}
-            <a href="#booking">
-              <Button size="sm" variant="primary">Book Now</Button>
+            <a href={CONTACT_INFO.bookingWhatsapp} target="_blank" rel="noopener noreferrer">
+              <Button size="sm" variant="primary">Check Availability</Button>
             </a>
           </div>
 
@@ -77,8 +77,8 @@ export const Navbar: React.FC = () => {
               </a>
             ))}
             <div className="pt-4">
-              <a href="#booking" onClick={() => setIsOpen(false)}>
-                <Button fullWidth>Book a Stay</Button>
+              <a href={CONTACT_INFO.bookingWhatsapp} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
+                <Button fullWidth>Check Availability on WhatsApp</Button>
               </a>
             </div>
           </div>
@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
               <span className="font-display font-bold text-lg">My Pawcation</span>
             </div>
             <p className="text-gray-300 mb-4 leading-relaxed text-xs">
-              Premium home-style boarding & daycare. We provide a cage-free, loving environment where your dogs are treated like family.
+              Home-style boarding and daycare in Sri Petaling for pets from Kuala Lumpur, Bukit Jalil, Cheras and nearby areas.
             </p>
             <div className="flex space-x-3">
               {CONTACT_INFO.instagram && (
@@ -198,3 +198,17 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
+
+export const MobileBookingBar: React.FC = () => (
+  <div className="md:hidden fixed inset-x-0 bottom-0 z-[9998] border-t border-brand-dark/10 bg-white/95 backdrop-blur-md p-3 shadow-[0_-8px_30px_rgba(62,39,35,0.12)]">
+    <a
+      href={CONTACT_INFO.bookingWhatsapp}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center justify-center gap-2 rounded-full bg-brand-green px-5 py-3 font-display font-extrabold text-white shadow-lg"
+    >
+      <MessageCircle size={20} />
+      Check Availability on WhatsApp
+    </a>
+  </div>
+);

@@ -207,7 +207,7 @@ function ChatBot() {
         : ALL_ACTIONS;
 
     return (
-        <div className="fixed bottom-4 right-4 z-[9999] flex flex-col items-end gap-4 pointer-events-auto font-sans">
+        <div className="fixed bottom-20 md:bottom-4 right-4 z-[9999] flex flex-col items-end gap-4 pointer-events-auto font-sans">
 
             {/* Floating Toggle Button */}
             <motion.button

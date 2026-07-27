@@ -1,11 +1,11 @@
 import * as React from 'react';
-import { ArrowRight, CheckCircle, Clock, Check, ShieldCheck, MapPin, Car, Star, ExternalLink } from 'lucide-react';
+import { Clock, Check, ShieldCheck, MapPin, Car, Star, ExternalLink, MessageCircle, ClipboardCheck, Camera, HeartHandshake } from 'lucide-react';
 import { Button, SectionTitle, Card } from '../ui/Elements';
 import { WHY_CHOOSE_US, DAILY_ROUTINE, HYGIENE_SOP, CONTACT_INFO } from '../../constants';
 
 export const MainHero: React.FC = () => {
   return (
-    <section id="home" className="relative min-h-[600px] flex items-center justify-center overflow-hidden pt-20 pb-12">
+    <section id="home" className="relative min-h-[680px] flex items-center justify-center overflow-hidden pt-24 pb-16">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
@@ -28,10 +28,11 @@ export const MainHero: React.FC = () => {
           {/* Main Title */}
           <div className="animate-fade-in-up">
             <h1 className="text-4xl md:text-6xl font-display font-extrabold text-brand-dark tracking-tight leading-tight">
-              Home-Style Pet Boarding Near Cheras, KL
+              Home-Style Pet Boarding in Kuala Lumpur
             </h1>
-            <p className="text-xl md:text-3xl font-display font-bold text-brand-dark mt-3 opacity-90">
-              My Pawcation in Sri Petaling
+            <p className="text-lg md:text-2xl font-display font-bold text-brand-dark mt-3 opacity-90 flex items-center justify-center gap-2">
+              <MapPin size={22} className="text-brand-green shrink-0" />
+              Based in Sri Petaling, near Bukit Jalil & Cheras
             </p>
           </div>
 
@@ -44,18 +45,25 @@ export const MainHero: React.FC = () => {
             <span className="flex items-center gap-2">Daily Updates</span>
           </div>
 
-          {/* CTA Button */}
-          <div className="pt-6">
-            <a href="#booking">
+          <div className="pt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href={CONTACT_INFO.bookingWhatsapp} target="_blank" rel="noopener noreferrer">
               <Button
                 variant="primary"
                 size="lg"
                 className="bg-brand-brown hover:bg-brand-dark text-white px-10 py-4 rounded-full text-xl font-black shadow-2xl transform hover:scale-105 transition-all uppercase tracking-widest ring-4 ring-brand-brown/20"
               >
-                Book Us Today
+                Check Availability
+              </Button>
+            </a>
+            <a href="#guest-experience">
+              <Button variant="white" size="lg" className="border border-brand-brown/10">
+                See the Stay Experience
               </Button>
             </a>
           </div>
+          <p className="text-sm font-bold text-brand-dark/75 bg-white/70 px-4 py-2 rounded-full backdrop-blur-sm">
+            No payment needed to enquire. Share your pet and dates first.
+          </p>
         </div>
       </div>
     </section>
@@ -209,7 +217,7 @@ export const HowItWorks: React.FC = () => {
             </div>
             <h3 className="font-extrabold text-2xl text-brand-dark mb-3 uppercase tracking-tight">Contact Us</h3>
             <p className="text-stone-700 leading-relaxed px-4 text-lg font-medium">
-              Reach out via WhatsApp or Social Media to check availability.
+              Send your dates, pet details and area through WhatsApp or the enquiry form.
             </p>
           </div>
 
@@ -237,9 +245,68 @@ export const HowItWorks: React.FC = () => {
         </div>
 
         <div className="mt-10 text-center">
-          <a href="https://wa.me/60173840723" target="_blank" rel="noopener noreferrer">
-            <Button variant="primary" size="lg">Contact to Book Now</Button>
+          <a href={CONTACT_INFO.bookingWhatsapp} target="_blank" rel="noopener noreferrer">
+            <Button variant="primary" size="lg">Check Dates on WhatsApp</Button>
           </a>
+          <p className="text-sm text-stone-500 mt-3">We confirm suitability and availability before requesting a deposit.</p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const GUEST_STEPS = [
+  {
+    title: 'Tell Us About Your Pet',
+    description: 'Share your dates, pet type, size, routine and any medical or behavioural needs.',
+    icon: MessageCircle
+  },
+  {
+    title: 'Prepare for the Stay',
+    description: 'After we confirm suitability, prepare vaccination proof, food, medication and familiar comfort items.',
+    icon: ClipboardCheck
+  },
+  {
+    title: 'Stay Connected',
+    description: 'Your pet follows a familiar feeding, rest and play routine while you receive daily photo or video updates.',
+    icon: Camera
+  },
+  {
+    title: 'A Clear Handover',
+    description: 'At pickup, collect your pet and belongings and review anything noted during the stay.',
+    icon: HeartHandshake
+  }
+];
+
+export const GuestExperience: React.FC = () => {
+  return (
+    <section id="guest-experience" className="py-14 bg-brand-dark text-white scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          <span className="inline-block py-1 px-4 rounded-full bg-brand-accent/15 text-brand-accent text-sm font-bold uppercase tracking-widest mb-4">
+            Your Experience
+          </span>
+          <h2 className="text-4xl md:text-6xl font-display font-extrabold leading-tight">
+            Know what happens before, during and after the stay
+          </h2>
+          <p className="text-brand-cream/75 text-lg mt-5 max-w-2xl">
+            Clear expectations reduce stress for both pet parents and pets. We keep the process personal, practical and easy to follow.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          {GUEST_STEPS.map((step, index) => (
+            <div key={step.title} className="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-brand-accent text-brand-brown flex items-center justify-center">
+                  <step.icon size={24} />
+                </div>
+                <span className="font-display font-extrabold text-brand-accent/70">0{index + 1}</span>
+              </div>
+              <h3 className="font-display font-extrabold text-xl">{step.title}</h3>
+              <p className="text-brand-cream/70 text-sm leading-relaxed mt-3">{step.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -253,15 +320,14 @@ export const LocalServiceArea: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
           <div>
             <SectionTitle
-              title="Home Boarding for Cheras & South KL Pet Parents"
+              title="Pet Boarding for Kuala Lumpur Pet Parents"
               subtitle="Our Service Area"
               centered={false}
             />
             <div className="space-y-4 text-stone-600 leading-relaxed">
               <p>
-                Looking for calm, home-style pet boarding near Cheras? My Pawcation is based in
-                Sri Petaling, with convenient access for pet parents from Cheras, Bukit Jalil,
-                Kuchai Lama, OUG and Old Klang Road.
+                My Pawcation is based in Sri Petaling, Kuala Lumpur, with convenient access for pet
+                parents from Bukit Jalil, Cheras and surrounding KL neighbourhoods.
               </p>
               <p>
                 Pets stay in a clean, cage-free home environment with limited capacity, familiar
@@ -270,7 +336,7 @@ export const LocalServiceArea: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 mt-7">
-              {['Cheras', 'Sri Petaling', 'Bukit Jalil', 'Kuchai Lama', 'OUG', 'Old Klang Road'].map((area) => (
+              {['Kuala Lumpur', 'Sri Petaling', 'Bukit Jalil', 'Cheras'].map((area) => (
                 <span key={area} className="px-4 py-2 rounded-full bg-brand-cream border border-brand-sand text-sm font-bold text-brand-dark">
                   {area}
                 </span>
