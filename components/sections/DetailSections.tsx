@@ -326,7 +326,7 @@ export const Pricing: React.FC = () => {
                     <Info size={16} className="text-brand-blue shrink-0 mt-0.5" />
                     <div className="space-y-1.5">
                         <p><strong>Festive / Peak Season rates</strong> apply during Public Holidays and Festive Seasons (e.g. CNY, Hari Raya, Deepavali, Christmas &amp; New Year).</p>
-                        <p><strong>Weekly basis:</strong> Festive period is charged on a <strong>weekly basis</strong>, starting from the first day of the holiday period. Rates are calculated per week (7 days) — even if your stay spans part of a week.</p>
+                        <p><strong>Weekly basis:</strong> Festive period is charged on a <strong>weekly basis</strong>, starting from the first day of the holiday period. Rates are calculated per week (7 days) — even if your stay spans part of a week. If the holiday period continues over a weekend, the preceding weekend is included as part of the festive week.</p>
                         <p className="text-stone-400">Prices are subject to change without prior notice.</p>
                     </div>
                 </div>

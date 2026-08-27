@@ -298,7 +298,7 @@ Monthly Boarding (30 days):
 - Other Pets: dog price minus RM5 (RM910 / RM1,390 / RM1,870)
 Food not included.
 
-Peak season (festive): +RM10 extra. Festive/peak period is charged on a WEEKLY basis, starting from the first day of the holiday period. Rates are calculated per week (7 days) — even if a stay spans only part of a week.
+Peak season (festive): +RM10 extra. Festive/peak period is charged on a WEEKLY basis, starting from the first day of the holiday period. Rates are calculated per week (7 days) — even if a stay spans only part of a week. If the holiday continues over a weekend, the preceding weekend is included in the festive week.
 
 Grooming: Basic (nail trim, shower, fur brush): Small RM50\u201360 | Medium RM70\u201380 | Large RM80\u201390 | XL RM100\u2013110
 Full Grooming (Basic + full body shave, basic head trim): Small RM100\u2013110 | Medium RM140\u2013150 | Large RM160\u2013170 | XL RM180\u2013190
