@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Star, Plus, Minus, Check, Dog, Cat, Scissors, Home, Info, Search, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { Star, Plus, Minus, Check, Dog, Cat, Scissors, Home, Info, Search, ChevronLeft, ChevronRight, ExternalLink, Heart } from 'lucide-react';
 import { SectionTitle, Card } from '../ui/Elements';
-import { TESTIMONIALS, FAQS, PRICING_DATA, CONTACT_INFO } from '../../constants';
+import { TESTIMONIALS, FAQS, PRICING_DATA, CONTACT_INFO, GOOGLE_REVIEWS } from '../../constants';
 
 export const Testimonials: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -21,57 +21,91 @@ export const Testimonials: React.FC = () => {
     };
 
     return (
-        <section id="reviews" className="py-10 bg-white scroll-mt-24 overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <SectionTitle title="Happy Tails" subtitle="WhatsApp Reviews" />
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 -mt-5 mb-8">
-                    <a
-                        href={CONTACT_INFO.googleMaps}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-brand-green hover:text-brand-dark transition-colors"
-                    >
-                        Read our latest Google reviews <ExternalLink size={14} />
-                    </a>
-                    <a
-                        href={CONTACT_INFO.googleReview}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-brand-brown hover:text-brand-green transition-colors"
-                    >
-                        Share your experience on Google <ExternalLink size={14} />
-                    </a>
+        <section id="reviews" className="py-16 bg-white scroll-mt-24 overflow-hidden">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <SectionTitle title="Happy Tails" subtitle="Google & WhatsApp Reviews" />
+                
+                {/* Google Reviews — real reviews from Google Maps */}
+                <div className="max-w-2xl mx-auto -mt-2 mb-6">
+                    {/* Rating summary bar */}
+                    <div className="bg-gradient-to-r from-brand-cream to-white rounded-2xl p-4 border border-brand-sand/30 shadow-sm text-center mb-5">
+                        <div className="flex items-center justify-center gap-2.5">
+                            <img src="/assets/Google_icon.svg" alt="Google" className="w-6 h-6" />
+                            <p className="font-extrabold text-base text-brand-dark">My Pawcation</p>
+                            <span className="text-amber-400 text-sm">★★★★★</span>
+                            <span className="text-stone-500 text-xs font-semibold">5.0 · 11 reviews</span>
+                        </div>
+                    </div>
+
+                    {/* Review cards grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                        {GOOGLE_REVIEWS.slice(0, 4).map((review, idx) => (
+                            <div key={idx} className="bg-white rounded-xl p-4 border border-stone-100 shadow-sm hover:shadow-md transition-shadow">
+                                <div className="flex items-center gap-2 mb-2">
+                                    <div className="w-7 h-7 rounded-full bg-brand-green flex items-center justify-center text-white text-xs font-bold">
+                                        {review.name.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <p className="text-xs font-extrabold text-stone-700">{review.name}</p>
+                                        <p className="text-[10px] text-stone-400">{review.date}</p>
+                                    </div>
+                                    <div className="ml-auto text-amber-400 text-xs">★★★★★</div>
+                                </div>
+                                <p className="text-xs text-stone-600 leading-relaxed line-clamp-3">{review.text}</p>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* CTA buttons */}
+                    <div className="flex items-center justify-center gap-3">
+                        <a
+                            href={CONTACT_INFO.googleMaps}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-brand-green text-white rounded-full font-bold text-sm hover:bg-brand-dark transition-all shadow-sm"
+                        >
+                            ⭐ Read All Reviews <ExternalLink size={12} />
+                        </a>
+                        <a
+                            href={CONTACT_INFO.googleReview}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-brand-brown text-white rounded-full font-bold text-sm hover:bg-brand-dark transition-all shadow-sm"
+                        >
+                            ✍️ Write a Review <ExternalLink size={12} />
+                        </a>
+                    </div>
                 </div>
 
-                <div className="relative group max-w-4xl mx-auto">
+                {/* WhatsApp Review Carousel */}
+                <p className="text-center text-sm font-bold text-stone-500 uppercase tracking-wider mb-5">🐾 WhatsApp Reviews from Pet Parents</p>
+
+                <div className="relative group max-w-3xl mx-auto">
                     {/* Carousel Viewport */}
                     <div className="overflow-hidden">
                         <div
-                            className="flex transition-transform duration-500 ease-in-out gap-2 md:gap-3"
+                            className="flex transition-transform duration-500 ease-in-out gap-3 md:gap-4"
                             style={{
-                                // On Mobile: 4 items (25%), Tablet: 6 items (16.6%), Desktop: 8 items (12.5%)
-                                // We'll move by 1 item at a time
-                                transform: `translateX(calc(-${currentIndex} * (100% / var(--items-per-row, 4) + var(--gap-fix, 0.5rem))))`
+                                transform: `translateX(calc(-${currentIndex} * (100% / var(--items-per-row, 3) + var(--gap-fix, 0.75rem))))`
                             } as any}
                         >
-                            {/* Inject CSS variables for responsive movement */}
                             <style>{`
-                                #review-track { --items-per-row: 4; --gap-fix: 0.5rem; }
-                                @media (min-width: 768px) { #review-track { --items-per-row: 6; --gap-fix: 0.75rem; } }
-                                @media (min-width: 1024px) { #review-track { --items-per-row: 8; --gap-fix: 0.75rem; } }
+                                #review-track { --items-per-row: 3; --gap-fix: 0.75rem; }
+                                @media (min-width: 640px) { #review-track { --items-per-row: 4; --gap-fix: 0.75rem; } }
+                                @media (min-width: 1024px) { #review-track { --items-per-row: 5; --gap-fix: 1rem; } }
                             `}</style>
 
-                            <div id="review-track" className="flex gap-2 md:gap-3 shrink-0 transition-transform duration-500 ease-in-out">
+                            <div id="review-track" className="flex gap-3 md:gap-4 shrink-0 transition-transform duration-500 ease-in-out">
                                 {extendedTestimonials.map((review, idx) => (
                                     <div
                                         key={`${review.id}-${idx}`}
-                                        className="w-[calc((100vw-3rem)/4.5)] md:w-[calc(896px/6.5)] lg:w-[calc(896px/8.5)] shrink-0"
+                                        className="w-[calc((100vw-4rem)/3.5)] sm:w-[calc(512px/4.5)] lg:w-[calc(640px/5.5)] shrink-0"
                                     >
                                         <button
                                             onClick={() => setSelectedImage(review.imageUrl)}
                                             className="w-full text-left focus:outline-none"
                                         >
-                                            <Card className="p-0 overflow-hidden shadow-sm hover:shadow-md hover:scale-[1.02] transition-all border border-stone-100 aspect-square bg-gray-50 rounded-lg cursor-zoom-in">
+                                            <Card className="p-0 overflow-hidden shadow-md hover:shadow-xl hover:scale-[1.03] transition-all border border-stone-200 aspect-[9/16] bg-gray-50 rounded-xl cursor-zoom-in">
                                                 <img
                                                     src={review.imageUrl}
                                                     alt={`WhatsApp Review ${review.id}`}
@@ -86,29 +120,29 @@ export const Testimonials: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Navigation Buttons - Smaller and cleaner */}
+                    {/* Navigation Buttons */}
                     <button
                         onClick={prev}
-                        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 md:-translate-x-5 bg-white p-1.5 rounded-full shadow-md text-brand-dark hover:bg-brand-green hover:text-white transition-all z-10 border border-stone-100"
+                        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-4 bg-white p-1.5 rounded-full shadow-md text-brand-dark hover:bg-brand-green hover:text-white transition-all z-10 border border-stone-200"
                         aria-label="Previous Review"
                     >
                         <ChevronLeft size={16} />
                     </button>
                     <button
                         onClick={next}
-                        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 md:translate-x-5 bg-white p-1.5 rounded-full shadow-md text-brand-dark hover:bg-brand-green hover:text-white transition-all z-10 border border-stone-100"
+                        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-4 bg-white p-1.5 rounded-full shadow-md text-brand-dark hover:bg-brand-green hover:text-white transition-all z-10 border border-stone-200"
                         aria-label="Next Review"
                     >
                         <ChevronRight size={16} />
                     </button>
 
                     {/* Pagination Dots */}
-                    <div className="flex justify-center gap-1.5 mt-6">
+                    <div className="flex justify-center gap-2 mt-6">
                         {TESTIMONIALS.map((_, idx) => (
                             <button
                                 key={idx}
                                 onClick={() => setCurrentIndex(idx)}
-                                className={`h-1 w-1 rounded-full transition-all ${currentIndex === idx ? 'bg-brand-green w-3' : 'bg-stone-200'}`}
+                                className={`rounded-full transition-all ${currentIndex === idx ? 'bg-brand-green w-6 h-2' : 'bg-stone-300 w-2 h-2 hover:bg-stone-400'}`}
                             />
                         ))}
                     </div>
@@ -161,8 +195,8 @@ export const Pricing: React.FC = () => {
                             onClick={() => setActiveTab('cats')}
                             className={`px-6 py-2 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2 ${activeTab === 'cats' ? 'bg-brand-brown text-white shadow-md' : 'text-stone-500 hover:bg-stone-100'}`}
                         >
-                            <Cat size={16} />
-                            Cats / Rabbits
+                            <Heart size={16} />
+                            Other Pets
                         </button>
                     </div>
                 </div>
@@ -190,12 +224,13 @@ export const Pricing: React.FC = () => {
 
                             {/* Monthly & Grooming */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <ListCard title="Monthly Boarding Packages" icon={Home} items={PRICING_DATA.dogs.monthly} />
+                                <ListCard title="Monthly Boarding Packages" icon={Home} items={PRICING_DATA.dogs.monthly} notes={PRICING_DATA.dogs.monthlyNotes} />
                                 <PricingTable
                                     title="Basic Grooming"
                                     subtitle="Spa Day"
                                     data={PRICING_DATA.dogs.grooming}
                                     columns={['Size', 'Normal', 'Peak']}
+                                    footerText={PRICING_DATA.dogs.groomingNotes?.[0]}
                                 />
                             </div>
 
@@ -207,29 +242,63 @@ export const Pricing: React.FC = () => {
                                     data={PRICING_DATA.dogs.fullGrooming}
                                     columns={['Size', 'Normal', 'Peak']}
                                     highlight
+                                    footerText={PRICING_DATA.dogs.fullGroomingNotes?.[0]}
+                                    extraNote={PRICING_DATA.dogs.fullGroomingNotes?.[1]}
                                 />
                             </div>
                         </>
                     ) : (
                         <>
-                            {/* Cats Daycare & Boarding */}
+                            {/* Accepted pets note */}
+                            <div className="bg-brand-cream rounded-2xl p-4 mb-6 text-center">
+                                <p className="text-sm font-semibold text-stone-700">
+                                    We welcome: Cats · Rabbits · Squirrels · Turtles · Sugar Gliders
+                                </p>
+                            </div>
+
+                            {/* Cats — same pricing as dogs */}
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 <PricingTable
-                                    title="Day Care"
-                                    subtitle="Cat / Rabbit"
-                                    data={PRICING_DATA.cats_rabbits.daycare}
-                                    columns={['Type', 'Normal', 'Peak']}
+                                    title="Cat Day Care"
+                                    subtitle="Same rates as dogs"
+                                    data={PRICING_DATA.cats.daycare}
+                                    columns={['Size', 'Normal', 'Peak']}
                                 />
                                 <PricingTable
-                                    title="Boarding (Per Night)"
-                                    subtitle="Cat / Rabbit"
-                                    data={PRICING_DATA.cats_rabbits.boarding}
-                                    columns={['Type', 'Normal', 'Peak']}
+                                    title="Cat Boarding (Per Night)"
+                                    subtitle="Same rates as dogs"
+                                    data={PRICING_DATA.cats.boarding}
+                                    columns={['Size', 'Normal', 'Peak']}
                                     highlight
                                 />
                             </div>
                             <div className="max-w-2xl mx-auto">
-                                <ListCard title="Monthly Boarding Packages" icon={Home} items={PRICING_DATA.cats_rabbits.monthly} />
+                                <ListCard title="Cat Monthly Boarding Packages" icon={Home} items={PRICING_DATA.cats.monthly} />
+                            </div>
+
+                            {/* Other pets — dog price minus RM5 */}
+                            <div className="bg-brand-cream rounded-2xl p-4 text-center">
+                                <p className="text-sm font-semibold text-stone-700">
+                                    Other Pets: {PRICING_DATA.otherPets.label} — Dog price minus RM5
+                                </p>
+                            </div>
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <PricingTable
+                                    title="Other Pets Day Care"
+                                    subtitle="Dog price minus RM5"
+                                    data={PRICING_DATA.otherPets.daycare}
+                                    columns={['Size', 'Normal', 'Peak']}
+                                />
+                                <PricingTable
+                                    title="Other Pets Boarding (Per Night)"
+                                    subtitle="Dog price minus RM5"
+                                    data={PRICING_DATA.otherPets.boarding}
+                                    columns={['Size', 'Normal', 'Peak']}
+                                    highlight
+                                />
+                            </div>
+                            <div className="max-w-2xl mx-auto">
+                                <ListCard title="Other Pets Monthly Boarding" icon={Home} items={PRICING_DATA.otherPets.monthly} />
                             </div>
                         </>
                     )}
@@ -252,10 +321,14 @@ export const Pricing: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Peak Season Note */}
-                <div className="mt-6 flex items-start gap-3 bg-brand-blue/10 p-3 rounded-xl text-xs text-stone-600">
+                {/* Peak / Festive Season Note */}
+                <div className="mt-6 flex items-start gap-3 bg-brand-blue/10 p-4 rounded-xl text-xs text-stone-600 border border-brand-blue/20">
                     <Info size={16} className="text-brand-blue shrink-0 mt-0.5" />
-                    <p><strong>Note:</strong> Peak Season rates apply during Public Holidays, School Holidays, and Festive Seasons. Prices are subject to change without prior notice.</p>
+                    <div className="space-y-1.5">
+                        <p><strong>Festive / Peak Season rates</strong> apply during Public Holidays and Festive Seasons (e.g. CNY, Hari Raya, Deepavali, Christmas &amp; New Year).</p>
+                        <p><strong>Weekly basis:</strong> Festive period is charged on a <strong>weekly basis</strong>, starting from the first day of the holiday period. Rates are calculated per week (7 days) — even if your stay spans part of a week.</p>
+                        <p className="text-stone-400">Prices are subject to change without prior notice.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -263,59 +336,83 @@ export const Pricing: React.FC = () => {
 };
 
 // Helper Components for Pricing
-const PricingTable = ({ title, subtitle, data, columns, highlight = false, footerText }: any) => (
-    <div className={`bg-white rounded-3xl overflow-hidden border-2 ${highlight ? 'border-brand-green shadow-xl relative' : 'border-gray-100 shadow-sm'}`}>
+const PricingTable = ({ title, subtitle, data, columns, highlight = false, footerText, extraNote }: any) => (
+    <div className={`bg-white rounded-2xl overflow-hidden border ${highlight ? 'border-brand-green shadow-lg relative' : 'border-gray-200 shadow-sm'}`}>
         {highlight && <div className="bg-brand-green text-white text-center text-xs font-bold py-1 uppercase tracking-wider">Recommended</div>}
-        <div className="p-6">
-            <h3 className="text-xl font-bold text-brand-dark">{title}</h3>
-            <p className="text-stone-500 text-sm mb-6">{subtitle}</p>
+        <div className="p-5 md:p-6">
+            <h3 className="text-lg font-extrabold text-brand-dark mb-0.5">{title}</h3>
+            <p className="text-stone-500 text-xs font-semibold mb-4">{subtitle}</p>
 
-            <table className="w-full text-sm">
+            <table className="w-full">
                 <thead>
-                    <tr className="border-b border-gray-100">
+                    <tr className="border-b border-gray-200">
                         {columns.map((col: string, i: number) => (
-                            <th key={i} className={`pb-3 text-stone-400 font-medium ${i === 0 ? 'text-left' : 'text-right'}`}>{col}</th>
+                            <th key={i} className={`pb-2.5 text-xs font-bold text-stone-400 uppercase tracking-wide ${i === 0 ? 'text-left' : 'text-right'}`}>{col}</th>
                         ))}
                     </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody className="divide-y divide-gray-100">
                     {data.map((row: any, i: number) => (
                         <tr key={i}>
-                            <td className="py-4 font-medium text-stone-700">
+                            <td className="py-3 text-sm font-bold text-stone-700">
                                 {row.size || row.type}
                             </td>
                             {row.normal && (
-                                <td className="py-4 text-right text-stone-600">{row.normal}</td>
+                                <td className="py-3 text-right text-sm font-semibold text-stone-600">{row.normal}</td>
                             )}
                             {row.peak && (
-                                <td className="py-4 text-right text-brand-brown font-semibold">{row.peak}</td>
+                                <td className="py-3 text-right text-sm font-extrabold text-brand-brown">{row.peak}</td>
                             )}
                             {row.price && !row.normal && (
-                                <td className="py-4 text-right text-brand-dark font-bold">{row.price}</td>
+                                <td className="py-3 text-right text-base font-extrabold text-brand-dark">{row.price}</td>
                             )}
                         </tr>
                     ))}
                 </tbody>
             </table>
-            {footerText && <p className="text-xs text-stone-400 mt-4 italic">{footerText}</p>}
+            {footerText && (
+                <div className="mt-4 pt-3 border-t border-brand-cream">
+                    <p className="text-xs font-semibold text-stone-600 leading-relaxed">{footerText}</p>
+                </div>
+            )}
+            {extraNote && (
+                <div className="mt-3 p-3 bg-red-50 border-2 border-red-300 rounded-xl">
+                    <p className="text-xs font-bold text-red-700">⚠️ {extraNote}</p>
+                </div>
+            )}
         </div>
     </div>
 );
 
-const ListCard = ({ title, items, icon: Icon }: any) => (
-    <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm h-full">
-        <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 bg-brand-cream rounded-lg text-brand-dark"><Icon size={20} /></div>
-            <h3 className="font-bold text-brand-dark">{title}</h3>
+const ListCard = ({ title, items, icon: Icon, notes }: any) => (
+    <div className="bg-white p-5 md:p-6 rounded-2xl border border-gray-200 shadow-sm h-full">
+        <div className="flex items-center gap-2.5 mb-4">
+            <div className="p-2 bg-brand-cream rounded-lg text-brand-brown"><Icon size={20} /></div>
+            <h3 className="text-lg font-extrabold text-brand-dark">{title}</h3>
         </div>
-        <ul className="space-y-4">
+        <ul className="space-y-3">
             {items.map((item: any, i: number) => (
-                <li key={i} className="flex justify-between items-center text-sm">
-                    <span className="text-stone-600">{item.size || item.type}</span>
-                    <span className="font-bold text-brand-dark">{item.price}</span>
+                <li key={i} className="flex justify-between items-center">
+                    <div>
+                        <span className="text-sm font-bold text-stone-700">{item.size || item.type}</span>
+                    </div>
+                    <div className="text-right">
+                        <span className="text-base font-extrabold text-brand-dark">{item.price}</span>
+                        {item.note && <p className="text-xs font-semibold text-stone-400 mt-0.5">{item.note}</p>}
+                    </div>
                 </li>
             ))}
         </ul>
+        {notes && notes.length > 0 && (
+            <div className="mt-4 pt-3 border-t border-brand-cream">
+                {notes.map((note: string, i: number) => (
+                    <div key={i} className="flex items-start gap-2 text-xs font-semibold text-stone-600 leading-relaxed mb-1.5 last:mb-0">
+                        <span className="text-brand-green mt-0.5 shrink-0">✦</span>
+                        <span>{note}</span>
+                    </div>
+                ))}
+            </div>
+        )}
     </div>
 );
 
@@ -325,29 +422,34 @@ export const FAQ: React.FC = () => {
 
     return (
         <section id="faq" className="py-16 bg-brand-cream/30 scroll-mt-32">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionTitle title="Common Questions" subtitle="FAQ" />
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-0">
                     {FAQS.map((item, index) => (
-                        <div key={index} className="border-b border-stone-100 last:border-0 md:last:border-b h-fit group">
+                        <div key={index} className="border-b border-stone-200 last:border-0 md:last:border-b h-fit">
                             <button
-                                className="w-full py-3 text-left flex justify-between items-start focus:outline-none transition-colors gap-3"
+                                className="w-full py-3.5 text-left flex justify-between items-start focus:outline-none gap-3"
                                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
                             >
-                                <span className="font-bold text-brand-dark text-[13px] leading-tight pt-0.5 group-hover:text-brand-green transition-colors">{item.question}</span>
-                                <div className={`shrink-0 transition-transform duration-300 mt-0.5 ${openIndex === index ? 'rotate-180 text-brand-green' : 'text-stone-400'}`}>
+                                <span className={`font-bold text-sm leading-snug transition-colors ${openIndex === index ? 'text-brand-green' : 'text-brand-dark hover:text-brand-green'}`}>
+                                    {item.question}
+                                </span>
+                                <div className={`shrink-0 transition-all duration-300 mt-0.5 ${openIndex === index ? 'rotate-45 text-brand-green' : 'text-stone-400'}`}>
                                     <Plus size={14} />
                                 </div>
                             </button>
                             <div
-                                className={`transition-all duration-300 ease-in-out overflow-hidden ${openIndex === index ? 'max-h-64 pb-3 opacity-100' : 'max-h-0 opacity-0'}`}
+                                className={`transition-all duration-300 ease-in-out overflow-hidden ${openIndex === index ? 'max-h-64 pb-3.5 opacity-100' : 'max-h-0 opacity-0'}`}
                             >
-                                <p className="text-stone-500 leading-relaxed text-[11px] pl-0">{item.answer}</p>
+                                <p className="text-stone-600 leading-relaxed text-xs font-medium">{item.answer}</p>
                             </div>
                         </div>
                     ))}
                 </div>
+
+                {/* Extra padding to prevent floating button overlap */}
+                <div className="h-12 md:hidden" />
             </div>
         </section>
     );

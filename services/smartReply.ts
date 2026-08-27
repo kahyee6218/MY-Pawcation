@@ -25,45 +25,58 @@ const rules: Rule[] = [
   {
     keywords: ['price', 'pricing', 'rate', 'cost', 'how much', 'fee', 'board', 'boarding', 'overnight'],
     reply: `🐾 **Dog Boarding (per night):**
-• Small (≤7kg): RM40–50
-• Medium (8–15kg): RM60–70
-• Large (>15kg): RM80–90
+• Small ≤7kg: RM40–50
+• Medium 7–14kg: RM60–70
+• Large 14–20kg: RM80–90
+• Extra Large >20kg: RM100–110
 
-🐱 **Cat Boarding (per night):**
-• Standard: RM30–35 | Long-hair: RM40–45
+🐱 **Cat Boarding (per night):** same rates as dogs
 
-*Peak season +RM10 extra. Prices include meals & daily updates!*`,
+🐰 **Other Pets (Rabbit, Squirrel, Turtle, Sugar Glider):**
+• Small ≤7kg: RM35–45
+• Medium 7–14kg: RM55–65
+• Large 14–20kg: RM75–85
+
+*Other pets = dog price minus RM5. Peak/festive season +RM10 extra. Festive period is charged on a weekly basis, starting from the first day of the holiday period (calculated per 7 days).*`,
     followUp: 'What size is your pet? I can give you an exact quote! 🐶'
   },
   {
     keywords: ['daycare', 'day care', 'day', 'daily'],
     reply: `☀️ **Dog Daycare (per day):**
-• Small (≤7kg): RM30–40
-• Medium (8–15kg): RM40–50
-• Large (>15kg): RM50–60
+• Small ≤7kg: RM30–40
+• Medium 7–14kg: RM40–50
+• Large 14–20kg: RM50–60
+• Extra Large >20kg: RM60–70
 
-🐱 **Cat Daycare (per day):**
-• Standard: RM15–25 | Long-hair: RM20–25`,
+🐱 **Cat Daycare (per day):** same rates as dogs
+
+🐰 **Other Pets Daycare (per day):**
+• Small ≤7kg: RM25–35
+• Medium 7–14kg: RM35–45
+• Large 14–20kg: RM45–55`,
     followUp: 'What type of pet do you have? I can give you a precise rate!'
   },
   {
     keywords: ['month', 'monthly', 'long term', 'long-term', 'package'],
-    reply: `📦 **Monthly Packages:**
-• Small Dog: RM850/mo
-• Medium Dog: RM1,250/mo
-• Large Dog: RM1,650/mo
-• Cat Standard: RM650/mo
-• Cat Long-hair: RM850/mo
+    reply: `📦 **Monthly Packages (30 days):**
+• Small Dog: RM960 | Cat: RM960 | Other Pets: RM910
+• Medium Dog: RM1,440 | Cat: RM1,440 | Other Pets: RM1,390
+• Large Dog: RM1,920 | Cat: RM1,920 | Other Pets: RM1,870
+• Extra Large Dog: RM2,400
 
-Great value for extended stays! 🏠`,
+*Cats follow dog rates; other pets = dog price minus RM5.*`,
     followUp: 'How long are you planning to board? I can help you figure out the best option!'
   },
   {
     keywords: ['groom', 'grooming', 'bath', 'nail', 'shower'],
-    reply: `✂️ **Grooming (bath + nail trim):**
-• Small Dog: RM45–55
-• Medium Dog: RM65–75
-• Large Dog: RM75–85
+    reply: `✂️ **Basic Grooming:**
+• Includes: nail trim, shower with medicated shampoo & conditioner, fur brushing
+• Small: RM50–60 | Medium: RM70–80 | Large: RM80–90 | XL: RM100–110
+
+💈 **Full Grooming:**
+• Includes everything in Basic + full body shave & basic head trim (no show cuts)
+• Small: RM100–110 | Medium: RM140–150 | Large: RM160–170 | XL: RM180–190
+• *Long fur: +RM20 for detangling*
 
 Fresh & clean before pickup! 🛁`,
     followUp: 'What size is your dog? I\'ll confirm the exact price!'
@@ -71,7 +84,8 @@ Fresh & clean before pickup! 🛁`,
   {
     keywords: ['add', 'addon', 'extra', 'pick', 'drop', 'transport', '1-on-1', 'premium', 'training', 'home visit', 'feeding'],
     reply: `🔧 **Add-on Services:**
-• Pick-up & Drop-off (within 10km): RM20–40
+• Pick-up & Drop-off: Base RM20–40 + RM1.50/km
+• Klang Valley & Selangor Pet Taxi: Base RM20–40 + RM1.50/km
 • Training Reinforcement: RM40/session
 • Premium 1-on-1 Care: +RM30/day
 • Home Visit (Feeding/Care): RM50–100`,
@@ -149,7 +163,7 @@ We provide bowls, beds, and lots of love! ❤️`,
     reply: `📍 We're at: **Endah Regal Condominium, Sri Petaling, 57000 KL**
 
 We serve KL, PJ, Subang, Cheras & Puchong areas.
-Pick-up & drop-off available within 10km (RM20–40). 🚗`,
+Pick-up & drop-off available: Base RM20–40 + RM1.50/km. 🚗`,
     followUp: 'Which area are you coming from?'
   },
   {
