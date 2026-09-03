@@ -159,7 +159,7 @@ export const PRICING_DATA = {
     { service: "Pick-up & Drop-off", price: "Base RM20–40 + RM1.50/km" },
     { service: "Klang Valley & Selangor Pet Taxi", price: "Base RM20–40 + RM1.50/km" },
     { service: "Training Reinforcement", price: "RM40 / session" },
-    { service: "Premium 1-on-1 Care", price: "+RM30 / day" },
+    { service: "Premium 1-on-1 Care", price: "From RM30++ / day", note: "Final rate depends on your dog's condition and size" },
     { service: "Home Visit (Feeding/Care)", price: "RM50 – RM100" }
   ]
 };

@@ -312,9 +312,14 @@ export const Pricing: React.FC = () => {
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {PRICING_DATA.addons.map((addon, idx) => (
-                                <div key={idx} className="flex justify-between items-center p-3 bg-brand-cream rounded-xl">
-                                    <span className="text-stone-700 font-medium text-xs">{addon.service}</span>
-                                    <span className="font-bold text-brand-green text-xs">{addon.price}</span>
+                                <div key={idx} className="flex flex-col gap-1 p-3 bg-brand-cream rounded-xl">
+                                    <div className="flex justify-between items-center gap-2">
+                                        <span className="text-stone-700 font-medium text-xs">{addon.service}</span>
+                                        <span className="font-bold text-brand-green text-xs shrink-0">{addon.price}</span>
+                                    </div>
+                                    {addon.note && (
+                                        <span className="text-stone-500 text-[11px] leading-snug">{addon.note}</span>
+                                    )}
                                 </div>
                             ))}
                         </div>
