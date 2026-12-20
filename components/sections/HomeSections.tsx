@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Clock, Check, ShieldCheck, MapPin, Car, Star, ExternalLink, MessageCircle, ClipboardCheck, Camera, HeartHandshake } from 'lucide-react';
 import { Button, SectionTitle, Card } from '../ui/Elements';
-import { WHY_CHOOSE_US, DAILY_ROUTINE, HYGIENE_SOP, CONTACT_INFO } from '../../constants';
+import { WHY_CHOOSE_US, DAILY_ROUTINE, HYGIENE_SOP, CONTACT_INFO, PRICING_DATA } from '../../constants';
 
 export const MainHero: React.FC = () => {
   return (
@@ -28,11 +28,11 @@ export const MainHero: React.FC = () => {
           {/* Main Title */}
           <div className="animate-fade-in-up">
             <h1 className="text-4xl md:text-6xl font-display font-extrabold text-brand-dark tracking-tight leading-tight">
-              Home-Style Pet Boarding in Kuala Lumpur
+              Home-Style Dog & Pet Boarding in Kuala Lumpur
             </h1>
             <p className="text-lg md:text-2xl font-display font-bold text-brand-dark mt-3 opacity-90 flex items-center justify-center gap-2">
               <MapPin size={22} className="text-brand-green shrink-0" />
-              Sri Petaling stay, with pet transport across Klang Valley
+              Cage-free stays in Sri Petaling, with pet transport across Klang Valley
             </p>
           </div>
 
@@ -99,11 +99,73 @@ export const AboutPreview: React.FC = () => {
             />
             <div className="space-y-4 text-base text-stone-600 leading-relaxed">
               <p>
-                At <span className="font-bold text-brand-dark">My Pawcation</span>, we provide a calm, clean, and loving home environment for your pets while you’re away. No cages, no overcrowding — just attentive care, proper routines, and lots of love ❤️.
+                At <span className="font-bold text-brand-dark">My Pawcation</span>, Axel and Kah Yee personally care for each guest in our calm, clean, home-based environment. We keep capacity limited and provide attentive, cage-free care.
               </p>
               <p>
-                We understand the worry of leaving your furkid behind. That's why we prioritize strict hygiene, separate zones for cats and dogs, and daily updates so you can enjoy your trip knowing they are happy.
+                Boarding includes air-conditioned comfort, daily cleaning and feeding, one home-cooked meal each day, kibble for other meals, and daily photo or video updates. Food is not included in monthly boarding packages. Cats and dogs have separate areas.
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export const DogBoardingPreview: React.FC = () => {
+  return (
+    <section id="dog-boarding" className="py-14 bg-brand-cream scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
+          <div className="relative">
+            <img
+              src="/assets/IMG_7274.jpeg"
+              alt="A dog enjoying a home-style stay at My Pawcation in Sri Petaling"
+              className="w-full h-[360px] md:h-[430px] object-cover rounded-[2rem] shadow-xl"
+              loading="lazy"
+            />
+            <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/90 backdrop-blur-sm p-4 shadow-lg">
+              <p className="font-display font-extrabold text-brand-dark">Sri Petaling, Kuala Lumpur</p>
+              <p className="text-sm text-stone-600">Drop-off by appointment, or ask about scheduled pickup.</p>
+            </div>
+          </div>
+
+          <div>
+            <SectionTitle title="Dog Boarding in Sri Petaling" subtitle="A Home-Style Stay" centered={false} />
+            <div className="space-y-4 text-stone-600 leading-relaxed">
+              <p>
+                My Pawcation provides overnight dog boarding in a clean, cage-free home environment. We keep capacity limited, use separate areas for dogs and cats, and share daily photo or video updates with pet parents.
+              </p>
+              <p>
+                A typical day includes feeding and cleaning, play and interaction, then rest and monitoring. We’ll ask about your dog’s routine and care needs before confirming that the dates are suitable.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+              {PRICING_DATA.dogs.boarding.map((rate) => (
+                <div key={rate.size} className="rounded-2xl bg-white p-4 border border-brand-sand">
+                  <p className="text-xs font-bold text-stone-500">{rate.size}</p>
+                  <p className="font-display font-extrabold text-brand-dark mt-1">{rate.normal}<span className="text-xs font-semibold"> / night</span></p>
+                  <p className="text-xs text-stone-500 mt-1">Peak: {rate.peak}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-stone-500 mt-3">Rates depend on your dog’s weight and dates. Contact us to confirm availability and the applicable rate.</p>
+
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mt-6 text-sm font-semibold text-brand-dark">
+              <li>✓ Fully vaccinated pets; proof required</li>
+              <li>✓ Check-in after 2:00 PM</li>
+              <li>✓ Check-out before 12:00 PM</li>
+              <li>✓ Pickup and drop-off by arrangement</li>
+            </ul>
+
+            <div className="flex flex-wrap gap-3 mt-7">
+              <a href={CONTACT_INFO.bookingWhatsapp} target="_blank" rel="noopener noreferrer">
+                <Button variant="primary">Check Dog Boarding Dates</Button>
+              </a>
+              <a href="#pricing" className="inline-flex items-center font-bold text-brand-green hover:text-brand-dark transition-colors">
+                See all prices <ExternalLink size={16} className="ml-2" />
+              </a>
             </div>
           </div>
         </div>
@@ -144,7 +206,7 @@ export const DailyRoutine: React.FC = () => {
           <div>
             <SectionTitle title="A Typical Day" subtitle="Daily Routine" centered={false} />
             <p className="text-stone-600 mb-6 max-w-lg text-sm">
-              Routine provides comfort. While we adjust based on your pet's needs, health, and temperament, here is what a typical fun-filled day looks like.
+              We follow each pet's feeding routine and balance care, play, and rest around their needs and temperament.
             </p>
             <div className="relative border-l-4 border-brand-sand ml-4 space-y-8">
               {DAILY_ROUTINE.map((item, index) => (
@@ -152,7 +214,7 @@ export const DailyRoutine: React.FC = () => {
                   <div className="absolute -left-[1.35rem] top-0 w-10 h-10 bg-white border-4 border-brand-green rounded-full flex items-center justify-center">
                     <Clock size={16} className="text-brand-green" />
                   </div>
-                  <h4 className="text-lg font-bold text-brand-dark mb-1">{item.time}</h4>
+                    <h4 className="text-lg font-bold text-brand-dark mb-1">{item.title}</h4>
                   <p className="text-stone-600 font-medium text-sm">{item.activity}</p>
                 </div>
               ))}

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Navbar, Footer, MobileBookingBar } from './components/ui/Layout';
-import { MainHero, AboutPreview, WhyChooseUs, DailyRoutine, HowItWorks, GuestExperience, LocalServiceArea } from './components/sections/HomeSections';
+import { MainHero, AboutPreview, DogBoardingPreview, WhyChooseUs, DailyRoutine, HowItWorks, GuestExperience, LocalServiceArea } from './components/sections/HomeSections';
 import { Testimonials, Pricing, FAQ } from './components/sections/DetailSections';
 import { InstagramFeed } from './components/sections/InstagramFeed';
 import { BookingForm } from './components/sections/BookingForm';
@@ -16,6 +16,7 @@ function App() {
       <main className="flex-grow">
         <MainHero />
         <AboutPreview />
+        <DogBoardingPreview />
         <WhyChooseUs />
         <GuestExperience />
         <DailyRoutine />

@@ -21,14 +21,29 @@ interface Rule {
 }
 
 const rules: Rule[] = [
+  {
+    keywords: ['daycare', 'hours'],
+    reply: `☀️ **Daycare:** An 8-hour session. Drop-off can be from 6:00 AM and collection until 11:00 PM, subject to availability. Before 8:00 AM: RM10 extra. Late collection: RM10 flat fee. Please confirm your timing first.`,
+    followUp: 'What date and drop-off/pick-up times would you prefer?'
+  },
+  {
+    keywords: ['hours'],
+    reply: `🕒 **Working hours:** Daily, 8:00 AM–9:00 PM. We're home-based, so all arrangements are by appointment only.\n\nDaycare hours can be arranged from 6:00 AM to 11:00 PM, subject to availability and the applicable early or late fee.`,
+    followUp: 'Which service and time would you like to arrange?'
+  },
+  {
+    keywords: ['home visit', 'walkthrough', 'tour'],
+    reply: `We don't arrange home visits or walkthroughs because pets stay in our home and we limit outside exposure. We can share photos and videos of the space and our care instead.`,
+    followUp: 'Would you like to see photos or ask about a booking?'
+  },
   // ── PRICING ──
   {
     keywords: ['price', 'pricing', 'rate', 'cost', 'how much', 'fee', 'board', 'boarding', 'overnight'],
     reply: `🐾 **Dog Boarding (per night):**
-• Small ≤7kg: RM40–50
-• Medium 7–14kg: RM60–70
-• Large 14–20kg: RM80–90
-• Extra Large >20kg: RM100–110
+• Small ≤7kg: RM40 normal / RM50 peak / RM60 CNY
+• Medium 7–14kg: RM60 normal / RM70 peak / RM80 CNY
+• Large 14–20kg: RM80 normal / RM90 peak / RM100 CNY
+• Extra Large >20kg: RM100 normal / RM110 peak / RM120 CNY
 
 🐱 **Cat Boarding (per night):** same rates as dogs
 
@@ -37,23 +52,27 @@ const rules: Rule[] = [
 • Medium 7–14kg: RM55–65
 • Large 14–20kg: RM75–85
 
-*Other pets = dog price minus RM5. Peak/festive season +RM10 extra. Festive period is charged on a weekly basis, starting from the first day of the holiday period (calculated per 7 days).*`,
+*Other pets = dog price minus RM5. Peak/festive season +RM10 extra; CNY is a separate higher tier (+RM20 over normal). Special care dogs: +RM30/day on normal days, +RM40/day on peak days. Festive period is charged on a weekly basis, starting from the first day of the holiday period (calculated per 7 days).*`,
     followUp: 'What size is your pet? I can give you an exact quote! 🐶'
   },
   {
     keywords: ['daycare', 'day care', 'day', 'daily'],
-    reply: `☀️ **Dog Daycare (per day):**
-• Small ≤7kg: RM30–40
-• Medium 7–14kg: RM40–50
-• Large 14–20kg: RM50–60
-• Extra Large >20kg: RM60–70
+    reply: `☀️ **Dog Daycare (per 8-hour session):**
+• Small ≤7kg: RM30 normal / RM40 peak per session
+• Medium 7–14kg: RM40 normal / RM50 peak per session
+• Large 14–20kg: RM50 normal / RM60 peak per session
+• Extra Large >20kg: RM60 normal / RM70 peak per session
 
-🐱 **Cat Daycare (per day):** same rates as dogs
+Each started 8-hour session is charged separately. Example for a small dog: 1–8 hours = RM30 normal / RM40 peak; 9–16 hours = RM60 normal / RM80 peak. Each additional session uses the rate for the dog's size and normal or peak dates.
 
-🐰 **Other Pets Daycare (per day):**
+🐱 **Cat Daycare (per 8-hour session):** same rates as dogs
+
+🐰 **Other Pets Daycare (per 8-hour session):**
 • Small ≤7kg: RM25–35
 • Medium 7–14kg: RM35–45
-• Large 14–20kg: RM45–55`,
+• Large 14–20kg: RM45–55
+
+Drop-off is available from 6:00 AM and collection until 11:00 PM, subject to availability. Before 8:00 AM: RM10 extra. Late collection: RM10 flat fee. Please confirm your preferred timing first.`,
     followUp: 'What type of pet do you have? I can give you a precise rate!'
   },
   {
@@ -64,31 +83,32 @@ const rules: Rule[] = [
 • Large Dog: RM1,920 | Cat: RM1,920 | Other Pets: RM1,870
 • Extra Large Dog: RM2,400
 
-*Cats follow dog rates; other pets = dog price minus RM5.*`,
+*Cats follow dog rates; other pets = dog price minus RM5. Food is not included in monthly boarding packages.*`,
     followUp: 'How long are you planning to board? I can help you figure out the best option!'
   },
   {
     keywords: ['groom', 'grooming', 'bath', 'nail', 'shower'],
     reply: `✂️ **Basic Grooming:**
-• Includes: nail trim, shower with medicated shampoo & conditioner, fur brushing
+• Includes: bath with shampoo & conditioner, blow-drying, brushing, nail clipping & trimming
 • Small: RM50–60 | Medium: RM70–80 | Large: RM80–90 | XL: RM100–110
 
 💈 **Full Grooming:**
-• Includes everything in Basic + full body shave & basic head trim (no show cuts)
+• Includes Basic + full-body clip or shave, basic head trim, paw shaving, and trimming of face, legs & tail
+• Breed-standard/special styles and ear cleaning are not included; final styling depends on coat condition and temperament
 • Small: RM100–110 | Medium: RM140–150 | Large: RM160–170 | XL: RM180–190
 • *Long fur: +RM20 for detangling*
+• After grooming is complete: 2-hour grace period, then RM5 per additional hour
 
 Fresh & clean before pickup! 🛁`,
     followUp: 'What size is your dog? I\'ll confirm the exact price!'
   },
   {
-    keywords: ['add', 'addon', 'extra', 'pick', 'drop', 'transport', '1-on-1', 'premium', 'training', 'home visit', 'feeding'],
+    keywords: ['add', 'addon', 'extra', 'pick', 'drop', 'transport', '1-on-1', 'premium', 'training'],
     reply: `🔧 **Add-on Services:**
 • Pick-up & Drop-off: Base RM20–40 + RM1.50/km
 • Klang Valley & Selangor Pet Taxi: Base RM20–40 + RM1.50/km
 • Training Reinforcement: RM40/session
-• Premium 1-on-1 Care: +RM30/day
-• Home Visit (Feeding/Care): RM50–100`,
+• Premium 1-on-1 Care: From RM30++/day. Final rate depends on your dog's condition and size.`,
     followUp: 'Interested in any of these add-ons? Let me know!'
   },
 
@@ -99,7 +119,9 @@ Fresh & clean before pickup! 🛁`,
 1. Contact us via WhatsApp to check availability
 2. Confirm dates and pet details
 3. Pay 50% deposit to secure your slot
-4. Balance on check-out
+4. Pay the remaining balance before check-in
+
+Confirmed bookings are non-refundable. Rescheduling requires at least 5 days' notice and is subject to availability and approval.
 
 ${WHATSAPP}`,
     followUp: 'Would you like to chat with us on WhatsApp now to check availability?'
@@ -108,9 +130,9 @@ ${WHATSAPP}`,
     keywords: ['payment', 'deposit', 'pay', 'refund', 'cancel'],
     reply: `💳 **Payment:**
 • 50% deposit to confirm booking
-• Balance on check-out
-• Full upfront also accepted
-• Deposits are non-refundable (reserves your slot)
+• Remaining balance is due before check-in
+• Confirmed bookings are non-refundable
+• Rescheduling requires at least 5 days' notice and is subject to availability and approval
 
 We accept bank transfer & Touch \'n Go eWallet.`,
     followUp: 'Ready to book? Just reach us on WhatsApp to get started!'
@@ -123,7 +145,9 @@ We accept bank transfer & Touch \'n Go eWallet.`,
 • Fully vaccinated (proof required)
 • Male dogs must wear diapers (owner provides)
 • Bring your pet's food, leash & medication
-• Check-in: from 2PM | Check-out: by 12PM
+• Check-in: after 2PM | Check-out: before 12PM
+• Early check-in or late check-out: half-day boarding charge
+• Boarding check-in before 8AM or after 9PM: RM15 extra
 
 Daily photo/video updates included! 📸`,
     followUp: 'Does your pet meet these requirements? Happy to clarify anything!'
@@ -138,10 +162,12 @@ Please bring your own diapers as owners provide them. We'll make sure your boy i
   {
     keywords: ['check in', 'check-in', 'check out', 'check-out', 'time', 'hour'],
     reply: `⏰ **Check-in / Check-out Times:**
-• Check-in: From 2:00 PM onwards
-• Check-out: By 12:00 PM (noon)
+• Standard boarding check-in: After 2:00 PM
+• Standard boarding check-out: Before 12:00 PM
+• Early check-in or late check-out: half-day boarding charge
+• Check-in before 8:00 AM or after 9:00 PM: RM15 extra
 
-Early or late requests subject to availability & extra charges.`,
+Daycare is an 8-hour session. Earliest drop-off is 6:00 AM and latest collection is 11:00 PM, subject to availability. Before 8:00 AM costs RM10 extra; late collection has a RM10 flat fee.`,
     followUp: 'What dates are you looking at? I can help check availability!'
   },
   {
@@ -178,11 +204,16 @@ Easy access from KL, PJ, Subang, Cheras & Puchong. 🗺️`,
   {
     keywords: ['about', 'who are', 'what is', 'cage', 'home', 'style', 'different', 'special', 'why'],
     reply: `🏡 **Why My Pawcation?**
-We're a **cage-free, home-style** pet boarding — not a kennel!
+We're a **cage-free, home-based** stay where Axel and Kah Yee personally care for each guest.
 • Limited spots for personalised attention
 • Separate areas for cats & dogs
+• Air-conditioned comfort, daily cleaning and feeding
+• One home-cooked meal each day and kibble for other meals
 • Daily photo/video updates
-• Strict hygiene & safety SOPs
+
+Food is not included in monthly boarding packages.
+
+We don't offer home walkthroughs, but can share photos and videos of the space.
 
 Your pet vacations while you vacation! ✨`,
     followUp: 'What kind of pet do you have? 🐾'
@@ -190,10 +221,12 @@ Your pet vacations while you vacation! ✨`,
   {
     keywords: ['routine', 'schedule', 'day', 'daily life', 'activity', 'walk'],
     reply: `🐾 **Daily Routine:**
-☀️ 7–9 AM: Feeding & cleaning
-🎾 9–11 AM: Playtime & walks
-😴 Afternoon: Rest & free time
-📸 Evening: Feeding + updates to you
+• Meals and feeding follow your pet's usual instructions
+• Pet areas and bowls are cleaned daily, with fresh water available
+• Play, interaction and rest are balanced around each pet's needs
+• We share daily photos and videos with owners
+
+Regular boarding includes one home-cooked meal each day and kibble for other meals. Food is not included in monthly boarding packages.
 
 A happy, structured day for your fur baby!`,
     followUp: 'Do you have a preferred routine for your pet? We can accommodate!'

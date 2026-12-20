@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
               <span className="font-display font-bold text-lg">My Pawcation</span>
             </div>
             <p className="text-gray-300 mb-4 leading-relaxed text-xs">
-              Home-style boarding and daycare in Sri Petaling, with scheduled pet transport across Klang Valley and Selangor.
+              Home-style pet boarding, daycare, grooming, and scheduled pet transport in Sri Petaling and across Klang Valley and Selangor.
             </p>
             <div className="flex space-x-3">
               {CONTACT_INFO.instagram && (
@@ -182,21 +182,14 @@ export const Footer: React.FC = () => {
 
           <div>
             <h3 className="font-display font-bold text-base mb-4 text-brand-sand">Opening Hours</h3>
-            <ul className="space-y-2 text-gray-300 text-xs">
-              <li className="flex justify-between">
-                <span>Mon - Fri</span>
-                <span>7:00 AM - 7:30 PM</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Weekends</span>
-                <span>9:00 AM - 6:00 PM</span>
-              </li>
-              <li className="flex justify-between text-brand-sand">
-                <span>Public Holidays</span>
-                <span>By Appt. Only</span>
-              </li>
-            </ul>
+            <p className="text-gray-300 text-xs">Daily: 8:00 AM - 9:00 PM</p>
+            <p className="text-brand-sand text-xs mt-2">By appointment only</p>
           </div>
+        </div>
+
+        <div className="mt-8 border-t border-white/10 pt-5 text-center">
+          <p className="text-sm font-bold text-brand-sand">MY PAWCATION HUB · Registered with SSM</p>
+          <p className="mt-1 text-xs text-gray-300">Registration No.: 202603312483 (KT0625797-H)</p>
         </div>
 
         <div className="border-t border-white/10 mt-8 pt-6 text-center text-gray-400 text-[10px]">

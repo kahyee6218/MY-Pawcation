@@ -209,17 +209,23 @@ export const Pricing: React.FC = () => {
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                 <PricingTable
                                     title="Day Care"
-                                    subtitle="Fun & Socialization"
+                                    subtitle="Per 8-hour session · Fun & Socialization"
                                     data={PRICING_DATA.dogs.daycare}
                                     columns={['Size', 'Normal', 'Peak']}
+                                    sessionRateNote="Each started 8-hour session is charged separately. Example for a small dog: 1–8 hours = RM30 normal / RM40 peak; 9–16 hours = RM60 normal / RM80 peak. Each additional session uses the rate for your dog's size and normal or peak dates."
                                 />
                                 <PricingTable
                                     title="Boarding (Per Night)"
                                     subtitle="Overnight Sleepover"
                                     data={PRICING_DATA.dogs.boarding}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                     highlight
+                                    footerText={PRICING_DATA.dogs.specialCare}
                                 />
+                            </div>
+                            <div className="rounded-2xl border border-brand-sand bg-white p-4 text-sm text-stone-600">
+                                <p><strong className="text-brand-dark">Daycare timing:</strong> 8-hour sessions, with drop-off from 6:00 AM and collection until 11:00 PM, subject to availability.</p>
+                                <p className="mt-1">Drop-off before 8:00 AM: RM10 extra. Late collection: RM10 flat fee. Please confirm your preferred times with us first.</p>
                             </div>
 
                             {/* Monthly & Grooming */}
@@ -341,12 +347,18 @@ export const Pricing: React.FC = () => {
 };
 
 // Helper Components for Pricing
-const PricingTable = ({ title, subtitle, data, columns, highlight = false, footerText, extraNote }: any) => (
+const PricingTable = ({ title, subtitle, data, columns, highlight = false, footerText, extraNote, sessionRateNote }: any) => (
     <div className={`bg-white rounded-2xl overflow-hidden border ${highlight ? 'border-brand-green shadow-lg relative' : 'border-gray-200 shadow-sm'}`}>
         {highlight && <div className="bg-brand-green text-white text-center text-xs font-bold py-1 uppercase tracking-wider">Recommended</div>}
         <div className="p-5 md:p-6">
             <h3 className="text-lg font-extrabold text-brand-dark mb-0.5">{title}</h3>
             <p className="text-stone-500 text-xs font-semibold mb-4">{subtitle}</p>
+
+            {sessionRateNote && (
+                <div className="mb-4 rounded-xl border border-brand-green/30 bg-brand-green/10 px-3 py-2.5 text-xs leading-relaxed text-brand-dark">
+                    <strong>Day Care session pricing:</strong> {sessionRateNote}
+                </div>
+            )}
 
             <table className="w-full">
                 <thead>
@@ -367,6 +379,9 @@ const PricingTable = ({ title, subtitle, data, columns, highlight = false, foote
                             )}
                             {row.peak && (
                                 <td className="py-3 text-right text-sm font-extrabold text-brand-brown">{row.peak}</td>
+                            )}
+                            {row.cny && (
+                                <td className="py-3 text-right text-sm font-extrabold text-red-600">{row.cny}</td>
                             )}
                             {row.price && !row.normal && (
                                 <td className="py-3 text-right text-base font-extrabold text-brand-dark">{row.price}</td>
@@ -445,7 +460,7 @@ export const FAQ: React.FC = () => {
                                 </div>
                             </button>
                             <div
-                                className={`transition-all duration-300 ease-in-out overflow-hidden ${openIndex === index ? 'max-h-64 pb-3.5 opacity-100' : 'max-h-0 opacity-0'}`}
+                                className={`transition-all duration-300 ease-in-out overflow-hidden ${openIndex === index ? 'max-h-[32rem] pb-3.5 opacity-100' : 'max-h-0 opacity-0'}`}
                             >
                                 <p className="text-stone-600 leading-relaxed text-xs font-medium">{item.answer}</p>
                             </div>

@@ -31,7 +31,7 @@ function ChatBot() {
         {
             id: 'welcome',
             role: 'model',
-            content: `Hi there! 🐾 I'm the AI assistant for **My Pawcation**. I can help you with boarding rates, booking info, and answering questions about our cage-free home-style care.\n\nTap **🐾 Book Now** and I'll walk you through a quick booking form — when you're done, I'll send all the details to us on WhatsApp!`,
+            content: `Hi there! 🐾 I'm the AI assistant for **My Pawcation**. I can help with service information, pricing, and bookings.\n\nTap **🐾 Book Now** to share your service, pet, care, and timing details. I'll prepare a WhatsApp enquiry for you; please attach a recent pet photo before sending.`,
             timestamp: new Date()
         }
     ]);

@@ -11,10 +11,23 @@ const EMPTY_FORM = {
     petName: '',
     petType: 'Dog',
     serviceType: 'Boarding',
+    petBreed: '',
+    petAge: '',
+    petGender: '',
+    petWeight: '',
+    vaccination: '',
+    numberPets: '1',
+    additionalPets: '',
     area: 'Kuala Lumpur',
     transport: 'Not needed',
     checkIn: '',
     checkOut: '',
+    checkInTime: '',
+    checkOutTime: '',
+    groomingType: '',
+    taxiRoute: '',
+    taxiTripType: '',
+    taxiAccompanied: '',
     message: ''
 };
 
@@ -22,6 +35,34 @@ export const BookingForm: React.FC = () => {
     const [formData, setFormData] = useState(EMPTY_FORM);
     const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+    const isBoarding = formData.serviceType === 'Boarding';
+    const isDaycare = formData.serviceType === 'Daycare';
+    const isGrooming = formData.serviceType === 'Grooming';
+    const isTaxi = formData.serviceType === 'Pet Taxi';
+    const whatsappMessage = [
+        'Hi MY Pawcation! I would like to check availability for this enquiry.',
+        '',
+        `Service: ${formData.serviceType}`,
+        `Customer: ${formData.name || 'Not provided'}`,
+        `WhatsApp: ${formData.phone || 'Not provided'}`,
+        `Number of pets: ${formData.numberPets}`,
+        `Pet: ${formData.petName || 'Not provided'} | ${formData.petType} | ${formData.petBreed || 'Breed not provided'}`,
+        `Age: ${formData.petAge || 'Not provided'} | Gender: ${formData.petGender || 'Not provided'} | Weight: ${formData.petWeight || 'Not provided'}`,
+        `Vaccination: ${formData.vaccination || 'Not provided'}`,
+        ...(Number(formData.numberPets) > 1 ? [`Other pet details: ${formData.additionalPets || 'Please add each other pet’s name, breed/type, age/gender, weight, vaccination status, and care needs.'}`] : []),
+        ...(isBoarding
+            ? [`Check-in: ${formData.checkIn || 'Not provided'} ${formData.checkInTime || ''}`.trim(), `Check-out: ${formData.checkOut || 'Not provided'} ${formData.checkOutTime || ''}`.trim()]
+            : isDaycare
+                ? [`Daycare date: ${formData.checkIn || 'Not provided'}`, `Drop-off: ${formData.checkInTime || 'Not provided'} | Pick-up: ${formData.checkOutTime || 'Not provided'}`]
+                : [`Preferred date and time: ${formData.checkIn || 'Not provided'} ${formData.checkInTime || ''}`.trim()]),
+        ...(isGrooming ? [`Grooming service: ${formData.groomingType || 'Not selected'}`] : []),
+        ...(isTaxi ? [`Pick-up / drop-off locations: ${formData.taxiRoute || 'Not provided'}`, `Trip: ${formData.taxiTripType || 'Not provided'} | Pet accompanied: ${formData.taxiAccompanied || 'Not provided'}`] : []),
+        `Area: ${formData.area} | Transport: ${formData.transport}`,
+        `Health, allergies, medication, behaviour or special care: ${formData.message || 'None shared'}`,
+        '',
+        'I will attach a recent pet photo here. Please confirm suitability, availability and the applicable quote.'
+    ].join('\n');
+    const whatsappHref = `${CONTACT_INFO.bookingWhatsapp.split('?')[0]}?text=${encodeURIComponent(whatsappMessage)}`;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -93,7 +134,7 @@ export const BookingForm: React.FC = () => {
                             We will contact you to confirm suitability, availability and the next steps. Your slot is only secured after confirmation and payment.
                         </p>
                         <div className="flex flex-col sm:flex-row justify-center gap-3">
-                            <a href={CONTACT_INFO.bookingWhatsapp} target="_blank" rel="noopener noreferrer">
+                            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                                 <Button variant="primary">Continue on WhatsApp</Button>
                             </a>
                             <Button variant="outline" onClick={resetForm}>Send Another Request</Button>
@@ -141,7 +182,7 @@ export const BookingForm: React.FC = () => {
                             </div>
 
                             <a
-                                href={CONTACT_INFO.bookingWhatsapp}
+                                href={whatsappHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 font-bold text-brand-accent hover:text-white transition-colors"
@@ -200,9 +241,48 @@ export const BookingForm: React.FC = () => {
                                             <option>Dog</option>
                                             <option>Cat</option>
                                             <option>Rabbit</option>
+                                            <option>Squirrel</option>
+                                            <option>Turtle</option>
+                                            <option>Sugar Glider</option>
+                                            <option>Other</option>
                                         </select>
                                     </Field>
                                 </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <Field label={`Breed or type${isTaxi ? '' : ' *'}`}>
+                                        <input type="text" name="petBreed" required={!isTaxi} className="form-field" placeholder="e.g. Golden Retriever" value={formData.petBreed} onChange={handleChange} />
+                                    </Field>
+                                    <Field label={`Age${isTaxi ? '' : ' *'}`}>
+                                        <input type="text" name="petAge" required={!isTaxi} className="form-field" placeholder="e.g. 2 years" value={formData.petAge} onChange={handleChange} />
+                                    </Field>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <Field label={`Gender${isBoarding ? ' *' : ''}`}>
+                                        <select name="petGender" required={isBoarding} className="form-field bg-white" value={formData.petGender} onChange={handleChange}>
+                                            <option value="">Select</option><option>Female</option><option>Male</option><option>Not sure</option>
+                                        </select>
+                                    </Field>
+                                    <Field label={`Weight${isTaxi ? '' : ' *'}`}>
+                                        <input type="text" name="petWeight" required={!isTaxi} className="form-field" placeholder="e.g. 5 kg" value={formData.petWeight} onChange={handleChange} />
+                                    </Field>
+                                    <Field label="Number of pets *">
+                                        <input type="number" name="numberPets" min="1" max="20" required className="form-field" value={formData.numberPets} onChange={handleChange} />
+                                    </Field>
+                                </div>
+
+                                <Field label="Vaccination status *">
+                                    <select name="vaccination" required className="form-field bg-white" value={formData.vaccination} onChange={handleChange}>
+                                        <option value="">Please select</option>
+                                        <option>Fully vaccinated (record available)</option>
+                                        <option>Not fully vaccinated</option>
+                                        <option>Not sure</option>
+                                    </select>
+                                </Field>
+                                {Number(formData.numberPets) > 1 && <Field label="Details for the other pets *">
+                                    <textarea name="additionalPets" required rows={3} className="form-field" placeholder="For each other pet, list name, breed/type, age and gender, weight, vaccination status, and any care needs." value={formData.additionalPets} onChange={handleChange} />
+                                </Field>}
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <Field label="Service *">
@@ -210,7 +290,7 @@ export const BookingForm: React.FC = () => {
                                             <option>Boarding</option>
                                             <option>Daycare</option>
                                             <option>Grooming</option>
-                                            <option>Home visit</option>
+                                            <option>Pet Taxi</option>
                                         </select>
                                     </Field>
                                     <Field label="Your area *">
@@ -233,6 +313,31 @@ export const BookingForm: React.FC = () => {
                                     </Field>
                                 </div>
 
+                                {isGrooming && <Field label="Grooming service *">
+                                    <select name="groomingType" required className="form-field bg-white" value={formData.groomingType} onChange={handleChange}>
+                                        <option value="">Please select</option><option>Basic Grooming</option><option>Full Grooming</option>
+                                    </select>
+                                </Field>}
+                                {isGrooming && <p className="text-xs text-stone-500 -mt-2">After grooming is complete, there is a 2-hour grace period; collection after that is RM5 per additional hour.</p>}
+
+                                {isTaxi && <>
+                                    <Field label="Pick-up and drop-off locations *">
+                                        <textarea name="taxiRoute" required rows={2} className="form-field" placeholder="Pick-up and destination addresses or areas" value={formData.taxiRoute} onChange={handleChange} />
+                                    </Field>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <Field label="Trip type *">
+                                            <select name="taxiTripType" required className="form-field bg-white" value={formData.taxiTripType} onChange={handleChange}>
+                                                <option value="">Please select</option><option>One-way</option><option>Return trip</option>
+                                            </select>
+                                        </Field>
+                                        <Field label="Will anyone accompany your pet? *">
+                                            <select name="taxiAccompanied" required className="form-field bg-white" value={formData.taxiAccompanied} onChange={handleChange}>
+                                                <option value="">Please select</option><option>Yes</option><option>No</option>
+                                            </select>
+                                        </Field>
+                                    </div>
+                                </>}
+
                                 <Field label="Pet transport">
                                     <select name="transport" className="form-field bg-white" value={formData.transport} onChange={handleChange}>
                                         <option>Not needed</option>
@@ -244,13 +349,23 @@ export const BookingForm: React.FC = () => {
                                 </Field>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <Field label="Start date *">
+                                    <Field label={`${isBoarding ? 'Check-in date' : `Preferred ${formData.serviceType.toLowerCase()} date`} *`}>
                                         <input type="date" name="checkIn" required className="form-field" value={formData.checkIn} onChange={handleChange} />
                                     </Field>
-                                    <Field label="End date">
-                                        <input type="date" name="checkOut" className="form-field" value={formData.checkOut} onChange={handleChange} />
-                                    </Field>
+                                    {isBoarding && <Field label="Check-out date *">
+                                        <input type="date" name="checkOut" required className="form-field" value={formData.checkOut} onChange={handleChange} />
+                                    </Field>}
                                 </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <Field label={isBoarding ? 'Estimated check-in time *' : isDaycare ? 'Drop-off time *' : isGrooming ? 'Preferred appointment time *' : 'Preferred pick-up time *'}>
+                                        <input type="time" name="checkInTime" required className="form-field" value={formData.checkInTime} onChange={handleChange} />
+                                    </Field>
+                                    {(isBoarding || isDaycare) && <Field label={isBoarding ? 'Estimated check-out time *' : 'Pick-up time *'}>
+                                        <input type="time" name="checkOutTime" required className="form-field" value={formData.checkOutTime} onChange={handleChange} />
+                                    </Field>}
+                                </div>
+                                <p className="text-xs text-stone-500 -mt-2">Times help us check availability and prepare a quote. Daycare is an 8-hour session; timing is subject to availability. Early check-in, late check-out or collection may incur extra charges.</p>
 
                                 <Field label="Email (optional)" error={errors.email}>
                                     <input
@@ -263,16 +378,17 @@ export const BookingForm: React.FC = () => {
                                     />
                                 </Field>
 
-                                <Field label="Care needs or questions">
+                                <Field label="Health, allergies, medication, behaviour or special care needs">
                                     <textarea
                                         name="message"
                                         rows={3}
                                         className="form-field"
-                                        placeholder="Breed, weight, routine, medication, temperament or transport needs"
+                                        placeholder="Share any conditions, allergies, medication, contagious illness, parasites, separation anxiety, behaviour concerns or care instructions. Type 'none' if not applicable."
                                         value={formData.message}
                                         onChange={handleChange}
                                     ></textarea>
                                 </Field>
+                                <p className="text-xs text-stone-500">Please send a recent pet photo in WhatsApp after submitting. For boarding, pets must be fully vaccinated and vaccination records are required.</p>
 
                                 {status === 'error' && (
                                     <p className="flex items-center gap-2 text-sm font-bold text-red-600" role="alert">

@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pet Boarding & Pet Taxi KL and Selangor | My Pawcation</title>
+  <title>Cage-Free Dog &amp; Pet Boarding in KL | My Pawcation</title>
   <meta name="description"
-    content="Home-style pet boarding in Sri Petaling with pet pickup and drop-off across Kuala Lumpur, Klang Valley and Selangor. Cage-free care and daily updates." />
+    content="Home-style, cage-free dog and pet boarding in Sri Petaling, Kuala Lumpur, with daily photo or video updates and scheduled pickup across Klang Valley." />
   <meta name="keywords"
     content="pet boarding KL, home boarding Kuala Lumpur, pet boarding Selangor, pet taxi Klang Valley, pet boarding Puchong, pet boarding Seri Kembangan, pet boarding Ampang, My Pawcation" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -17,17 +17,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_MY" />
   <meta property="og:site_name" content="My Pawcation" />
-  <meta property="og:title" content="Pet Boarding & Pet Taxi Across KL and Selangor | My Pawcation" />
+  <meta property="og:title" content="Cage-Free Dog &amp; Pet Boarding in KL | My Pawcation" />
   <meta property="og:description"
-    content="Calm, cage-free home boarding in Sri Petaling with scheduled pet pickup and drop-off across Klang Valley and Selangor." />
+    content="Home-style, cage-free dog and pet boarding in Sri Petaling, Kuala Lumpur, with daily updates and scheduled pickup across Klang Valley." />
   <meta property="og:url" content="https://my-pawcation.vercel.app/" />
   <meta property="og:image" content="https://my-pawcation.vercel.app/assets/Header-Banner.png" />
   <meta property="og:image:alt" content="My Pawcation home-style pet boarding in Kuala Lumpur" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pet Boarding & Pet Taxi KL and Selangor | My Pawcation" />
-  <meta name="twitter:description"
-    content="Home-style pet boarding in Sri Petaling with daily updates and scheduled pet transport across Klang Valley and Selangor." />
+  <meta name="twitter:title" content="Cage-Free Dog &amp; Pet Boarding in KL | My Pawcation" />
+  <meta name="twitter:description" content="Home-style, cage-free dog and pet boarding in Sri Petaling, with daily updates and scheduled pickup across Klang Valley." />
   <meta name="twitter:image" content="https://my-pawcation.vercel.app/assets/Header-Banner.png" />
 
   <link rel="icon" type="image/png" href="/assets/logo.png" />
@@ -84,18 +83,13 @@
           "openingHoursSpecification": [
             {
               "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-              "opens": "07:00",
-              "closes": "19:30"
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Saturday", "Sunday"],
-              "opens": "09:00",
-              "closes": "18:00"
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "08:00",
+              "closes": "21:00"
             }
           ],
           "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Home-style dog boarding in Sri Petaling, Kuala Lumpur" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Home-style pet boarding" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pet daycare" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pet grooming" } },
@@ -127,7 +121,23 @@
               "name": "How do I make a booking?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Contact My Pawcation through WhatsApp or the booking form. Once your dates are confirmed, a 50% deposit or full payment secures the slot."
+                "text": "Contact My Pawcation to check availability and share your pet's details and estimated arrival and collection times. A 50% deposit secures the booking; the balance is due before check-in."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are your working hours?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We are open daily from 8:00 AM to 9:00 PM. MY Pawcation is home-based, so all arrangements are by appointment only."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are your daycare hours and fees?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Daycare is an 8-hour session. Drop-off is available from 6:00 AM and collection until 11:00 PM, subject to availability. Drop-off before 8:00 AM has a RM10 extra charge; late collection has a RM10 flat fee. Please confirm your preferred times with us first."
               }
             },
             {
@@ -135,7 +145,7 @@
               "name": "Are vaccinations required?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. All dogs must be fully vaccinated, and proof of vaccination is required before or during check-in."
+                "text": "Yes. All pets must be fully vaccinated, and proof of vaccination is required before or at check-in."
               }
             },
             {
@@ -143,7 +153,39 @@
               "name": "What are the check-in and check-out times?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Check-in is from 2:00 PM and check-out is by 12:00 PM. Early or late requests depend on availability and may have additional charges."
+                "text": "Standard check-in is after 2:00 PM and check-out is before 12:00 PM. Early check-in or late check-out incurs a half-day boarding charge. Boarding check-in before 8:00 AM or after 9:00 PM has an additional RM15 charge. Please share estimated times when enquiring."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are your payment and rescheduling terms?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A 50% deposit is required to secure a booking, and the balance must be paid before check-in. Confirmed bookings are non-refundable. Rescheduling requires at least 5 days' notice and is subject to availability and approval."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I visit or tour the home before booking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We don't arrange home visits or walkthroughs because pets stay in our home and we limit outside exposure. We're happy to share photos and videos of the space and our care."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What meals and updates are included during boarding?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Regular boarding includes one home-cooked meal each day, kibble for other meals, daily cleaning and feeding, and daily photo or video updates. Food is not included in monthly boarding packages. Please share your pet's feeding instructions and needs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is late collection after grooming charged?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "There is a 2-hour grace period after grooming is completed. After that, RM5 is charged for each additional hour."
               }
             }
           ]
