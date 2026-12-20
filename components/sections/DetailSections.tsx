@@ -274,7 +274,7 @@ export const Pricing: React.FC = () => {
                                     title="Cat Boarding (Per Night)"
                                     subtitle="Same rates as dogs"
                                     data={PRICING_DATA.cats.boarding}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                     highlight
                                 />
                             </div>
@@ -299,7 +299,7 @@ export const Pricing: React.FC = () => {
                                     title="Other Pets Boarding (Per Night)"
                                     subtitle="Dog price minus RM5"
                                     data={PRICING_DATA.otherPets.boarding}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                     highlight
                                 />
                             </div>

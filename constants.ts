@@ -129,9 +129,9 @@ export const PRICING_DATA = {
       { size: "Large 14–20kg", normal: "RM50", peak: "RM60", cny: "RM70" }
     ],
     boarding: [
-      { size: "Small ≤7kg", normal: "RM40", peak: "RM50" },
-      { size: "Medium 7–14kg", normal: "RM60", peak: "RM70" },
-      { size: "Large 14–20kg", normal: "RM80", peak: "RM90" }
+      { size: "Small ≤7kg", normal: "RM40", peak: "RM50", cny: "RM60" },
+      { size: "Medium 7–14kg", normal: "RM60", peak: "RM70", cny: "RM80" },
+      { size: "Large 14–20kg", normal: "RM80", peak: "RM90", cny: "RM100" }
     ],
     monthly: [
       { size: "Small ≤7kg", price: "RM960 / 30 days", note: "Food not included" },
@@ -146,9 +146,9 @@ export const PRICING_DATA = {
       { size: "Large 14–20kg", normal: "RM45", peak: "RM55", cny: "RM65" }
     ],
     boarding: [
-      { size: "Small ≤7kg", normal: "RM35", peak: "RM45" },
-      { size: "Medium 7–14kg", normal: "RM55", peak: "RM65" },
-      { size: "Large 14–20kg", normal: "RM75", peak: "RM85" }
+      { size: "Small ≤7kg", normal: "RM35", peak: "RM45", cny: "RM55" },
+      { size: "Medium 7–14kg", normal: "RM55", peak: "RM65", cny: "RM75" },
+      { size: "Large 14–20kg", normal: "RM75", peak: "RM85", cny: "RM95" }
     ],
     monthly: [
       { size: "Small ≤7kg", price: "RM910 / 30 days", note: "Food not included" },
@@ -331,10 +331,10 @@ Dog Daycare (per 8-hour session; each started session is charged separately):
 - Small ≤7kg: RM30–40 / CNY RM50 | Medium 7–14kg: RM40–50 / CNY RM60 | Large 14–20kg: RM50–60 / CNY RM70 | Extra Large >20kg: RM60–70 / CNY RM80
 
 Cat Boarding (per night) — same rates as dogs:
-- Small ≤7kg: RM40\u201350 | Medium 7–14kg: RM60\u201370 | Large 14–20kg: RM80\u201390
+- Small ≤7kg: RM40–50 / CNY RM60 | Medium 7–14kg: RM60–70 / CNY RM80 | Large 14–20kg: RM80–90 / CNY RM100
 
 Other Pets Boarding (Rabbit, Squirrel, Turtle, Sugar Glider) — dog price minus RM5:
-- Small ≤7kg: RM35\u201345 | Medium 7–14kg: RM55\u201365 | Large 14–20kg: RM75\u201385
+- Small ≤7kg: RM35–45 / CNY RM55 | Medium 7–14kg: RM55–65 / CNY RM75 | Large 14–20kg: RM75–85 / CNY RM95
 
 Cat Daycare (per 8-hour session) — same rates as dogs:
 - Small ≤7kg: RM30–40 / CNY RM50 | Medium 7–14kg: RM40–50 / CNY RM60 | Large 14–20kg: RM50–60 / CNY RM70

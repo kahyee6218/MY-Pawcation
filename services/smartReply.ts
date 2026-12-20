@@ -48,9 +48,9 @@ const rules: Rule[] = [
 🐱 **Cat Boarding (per night):** same rates as dogs
 
 🐰 **Other Pets (Rabbit, Squirrel, Turtle, Sugar Glider):**
-• Small ≤7kg: RM35–45
-• Medium 7–14kg: RM55–65
-• Large 14–20kg: RM75–85
+• Small ≤7kg: RM35–45 / CNY RM55
+• Medium 7–14kg: RM55–65 / CNY RM75
+• Large 14–20kg: RM75–85 / CNY RM95
 
 *Other pets = dog price minus RM5. Peak/festive season +RM10 extra; CNY is a separate higher tier (+RM20 over normal). Special care dogs: +RM30/day on normal days, +RM40/day on peak days. Festive period is charged on a weekly basis, starting from the first day of the holiday period (calculated per 7 days).*`,
     followUp: 'What size is your pet? I can give you an exact quote! 🐶'
