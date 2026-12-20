@@ -79,10 +79,10 @@ export const HYGIENE_SOP = [
 export const PRICING_DATA = {
   dogs: {
     daycare: [
-      { size: "Small ≤7kg", normal: "RM30", peak: "RM40" },
-      { size: "Medium 7–14kg", normal: "RM40", peak: "RM50" },
-      { size: "Large 14–20kg", normal: "RM50", peak: "RM60" },
-      { size: "Extra Large >20kg", normal: "RM60", peak: "RM70" }
+      { size: "Small ≤7kg", normal: "RM30", peak: "RM40", cny: "RM50" },
+      { size: "Medium 7–14kg", normal: "RM40", peak: "RM50", cny: "RM60" },
+      { size: "Large 14–20kg", normal: "RM50", peak: "RM60", cny: "RM70" },
+      { size: "Extra Large >20kg", normal: "RM60", peak: "RM70", cny: "RM80" }
     ],
     boarding: [
       { size: "Small ≤7kg", normal: "RM40", peak: "RM50", cny: "RM60" },
@@ -103,19 +103,19 @@ export const PRICING_DATA = {
     ],
     specialCare: "Special care dogs: +RM30 per day on normal days, +RM40 per day on peak / festive days (on top of the daily boarding rate).",
     grooming: [
-      { size: "Small ≤7kg", normal: "RM50", peak: "RM60" },
-      { size: "Medium 7\u201314kg", normal: "RM70", peak: "RM80" },
-      { size: "Large 14\u201320kg", normal: "RM80", peak: "RM90" },
-      { size: "Extra Large >20kg", normal: "RM100", peak: "RM110" }
+      { size: "Small ≤7kg", normal: "RM50", peak: "RM60", cny: "RM70" },
+      { size: "Medium 7\u201314kg", normal: "RM70", peak: "RM80", cny: "RM90" },
+      { size: "Large 14\u201320kg", normal: "RM80", peak: "RM90", cny: "RM100" },
+      { size: "Extra Large >20kg", normal: "RM100", peak: "RM110", cny: "RM120" }
     ],
     groomingNotes: [
       "Includes: bath with shampoo and conditioner, blow-drying, brushing, and nail clipping and trimming."
     ],
     fullGrooming: [
-      { size: "Small ≤7kg", normal: "RM100", peak: "RM110" },
-      { size: "Medium 7\u201314kg", normal: "RM140", peak: "RM150" },
-      { size: "Large 14\u201320kg", normal: "RM160", peak: "RM170" },
-      { size: "Extra Large >20kg", normal: "RM180", peak: "RM190" }
+      { size: "Small ≤7kg", normal: "RM100", peak: "RM110", cny: "RM120" },
+      { size: "Medium 7\u201314kg", normal: "RM140", peak: "RM150", cny: "RM160" },
+      { size: "Large 14\u201320kg", normal: "RM160", peak: "RM170", cny: "RM180" },
+      { size: "Extra Large >20kg", normal: "RM180", peak: "RM190", cny: "RM200" }
     ],
     fullGroomingNotes: [
       "Includes everything in Basic Grooming, plus full-body clipping or shaving, basic head trim, paw shaving, and trimming of the face, legs, and tail. Breed-standard or specialised styles and ear cleaning are not included. Final styling depends on coat condition and temperament.",
@@ -124,9 +124,9 @@ export const PRICING_DATA = {
   },
   cats: {
     daycare: [
-      { size: "Small ≤7kg", normal: "RM30", peak: "RM40" },
-      { size: "Medium 7–14kg", normal: "RM40", peak: "RM50" },
-      { size: "Large 14–20kg", normal: "RM50", peak: "RM60" }
+      { size: "Small ≤7kg", normal: "RM30", peak: "RM40", cny: "RM50" },
+      { size: "Medium 7–14kg", normal: "RM40", peak: "RM50", cny: "RM60" },
+      { size: "Large 14–20kg", normal: "RM50", peak: "RM60", cny: "RM70" }
     ],
     boarding: [
       { size: "Small ≤7kg", normal: "RM40", peak: "RM50" },
@@ -141,9 +141,9 @@ export const PRICING_DATA = {
   },
   otherPets: {
     daycare: [
-      { size: "Small ≤7kg", normal: "RM25", peak: "RM35" },
-      { size: "Medium 7–14kg", normal: "RM35", peak: "RM45" },
-      { size: "Large 14–20kg", normal: "RM45", peak: "RM55" }
+      { size: "Small ≤7kg", normal: "RM25", peak: "RM35", cny: "RM45" },
+      { size: "Medium 7–14kg", normal: "RM35", peak: "RM45", cny: "RM55" },
+      { size: "Large 14–20kg", normal: "RM45", peak: "RM55", cny: "RM65" }
     ],
     boarding: [
       { size: "Small ≤7kg", normal: "RM35", peak: "RM45" },
@@ -328,7 +328,7 @@ Dog Boarding (per night):
 - Extra Large >20kg: RM100 normal / RM110 peak-festive / RM120 CNY
 
 Dog Daycare (per 8-hour session; each started session is charged separately):
-- Small ≤7kg: RM30\u201340 | Medium 7–14kg: RM40\u201350 | Large 14–20kg: RM50\u201360 | Extra Large >20kg: RM60\u201370
+- Small ≤7kg: RM30–40 / CNY RM50 | Medium 7–14kg: RM40–50 / CNY RM60 | Large 14–20kg: RM50–60 / CNY RM70 | Extra Large >20kg: RM60–70 / CNY RM80
 
 Cat Boarding (per night) — same rates as dogs:
 - Small ≤7kg: RM40\u201350 | Medium 7–14kg: RM60\u201370 | Large 14–20kg: RM80\u201390
@@ -337,10 +337,10 @@ Other Pets Boarding (Rabbit, Squirrel, Turtle, Sugar Glider) — dog price minus
 - Small ≤7kg: RM35\u201345 | Medium 7–14kg: RM55\u201365 | Large 14–20kg: RM75\u201385
 
 Cat Daycare (per 8-hour session) — same rates as dogs:
-- Small ≤7kg: RM30\u201340 | Medium 7–14kg: RM40\u201350 | Large 14–20kg: RM50\u201360
+- Small ≤7kg: RM30–40 / CNY RM50 | Medium 7–14kg: RM40–50 / CNY RM60 | Large 14–20kg: RM50–60 / CNY RM70
 
 Other Pets Daycare (per 8-hour session) — dog price minus RM5:
-- Small ≤7kg: RM25\u201335 | Medium 7–14kg: RM35\u201345 | Large 14–20kg: RM45\u201355
+- Small ≤7kg: RM25–35 / CNY RM45 | Medium 7–14kg: RM35–45 / CNY RM55 | Large 14–20kg: RM45–55 / CNY RM65
 
 Monthly Boarding (30 days):
 - Dog Small ≤7kg: RM960 | Medium 7\u201314kg: RM1,440 | Large 14\u201320kg: RM1,920 | Extra Large >20kg: RM2,400
@@ -348,10 +348,10 @@ Monthly Boarding (30 days):
 - Other Pets: dog price minus RM5 (RM910 / RM1,390 / RM1,870)
 Food not included.
 
-Peak season (festive): +RM10 extra. Chinese New Year (CNY) is a separate higher tier: +RM20 over normal (e.g. Small RM60, Medium RM80, Large RM100, XL RM120). Festive/peak period is charged on a WEEKLY basis, starting from the first day of the holiday period. Rates are calculated per week (7 days) — even if a stay spans only part of a week. If the holiday continues over a weekend, the preceding weekend is included in the festive week.
+Peak season (festive): +RM10 extra. Chinese New Year (CNY) is a separate higher tier that applies to boarding, daycare and grooming: +RM10 on top of the peak/festive rate. Festive/peak period is charged on a WEEKLY basis, starting from the first day of the holiday period. Rates are calculated per week (7 days) — even if a stay spans only part of a week. If the holiday continues over a weekend, the preceding weekend is included in the festive week.
 
-Grooming: Basic includes bath with shampoo and conditioner, blow-drying, brushing, nail clipping and trimming: Small RM50\u201360 | Medium RM70\u201380 | Large RM80\u201390 | XL RM100\u2013110
-Full Grooming includes Basic plus full-body clipping/shaving, basic head trim, paw shaving, and trimming face, legs and tail. No breed-standard/special styles or ear cleaning: Small RM100\u2013110 | Medium RM140\u2013150 | Large RM160\u2013170 | XL RM180\u2013190
+Grooming: Basic includes bath with shampoo and conditioner, blow-drying, brushing, nail clipping and trimming: Small RM50–60 / CNY RM70 | Medium RM70–80 / CNY RM90 | Large RM80–90 / CNY RM100 | XL RM100–110 / CNY RM120
+Full Grooming includes Basic plus full-body clipping/shaving, basic head trim, paw shaving, and trimming face, legs and tail. No breed-standard/special styles or ear cleaning: Small RM100–110 / CNY RM120 | Medium RM140–150 / CNY RM160 | Large RM160–170 / CNY RM180 | XL RM180–190 / CNY RM200
 Long fur: +RM20 for detangling.
 Grooming finish depends on coat condition and temperament. After grooming completion, a 2-hour grace period applies; later collection costs RM5 per extra hour.
 

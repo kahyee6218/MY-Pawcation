@@ -58,19 +58,19 @@ const rules: Rule[] = [
   {
     keywords: ['daycare', 'day care', 'day', 'daily'],
     reply: `☀️ **Dog Daycare (per 8-hour session):**
-• Small ≤7kg: RM30 normal / RM40 peak per session
-• Medium 7–14kg: RM40 normal / RM50 peak per session
-• Large 14–20kg: RM50 normal / RM60 peak per session
-• Extra Large >20kg: RM60 normal / RM70 peak per session
+• Small ≤7kg: RM30 normal / RM40 peak / RM50 CNY per session
+• Medium 7–14kg: RM40 normal / RM50 peak / RM60 CNY per session
+• Large 14–20kg: RM50 normal / RM60 peak / RM70 CNY per session
+• Extra Large >20kg: RM60 normal / RM70 peak / RM80 CNY per session
 
 Each started 8-hour session is charged separately. Example for a small dog: 1–8 hours = RM30 normal / RM40 peak; 9–16 hours = RM60 normal / RM80 peak. Each additional session uses the rate for the dog's size and normal or peak dates.
 
 🐱 **Cat Daycare (per 8-hour session):** same rates as dogs
 
 🐰 **Other Pets Daycare (per 8-hour session):**
-• Small ≤7kg: RM25–35
-• Medium 7–14kg: RM35–45
-• Large 14–20kg: RM45–55
+• Small ≤7kg: RM25–35 / CNY RM45
+• Medium 7–14kg: RM35–45 / CNY RM55
+• Large 14–20kg: RM45–55 / CNY RM65
 
 Drop-off is available from 6:00 AM and collection until 11:00 PM, subject to availability. Before 8:00 AM: RM10 extra. Late collection: RM10 flat fee. Please confirm your preferred timing first.`,
     followUp: 'What type of pet do you have? I can give you a precise rate!'
@@ -90,12 +90,12 @@ Drop-off is available from 6:00 AM and collection until 11:00 PM, subject to ava
     keywords: ['groom', 'grooming', 'bath', 'nail', 'shower'],
     reply: `✂️ **Basic Grooming:**
 • Includes: bath with shampoo & conditioner, blow-drying, brushing, nail clipping & trimming
-• Small: RM50–60 | Medium: RM70–80 | Large: RM80–90 | XL: RM100–110
+• Small: RM50–60 / CNY RM70 | Medium: RM70–80 / CNY RM90 | Large: RM80–90 / CNY RM100 | XL: RM100–110 / CNY RM120
 
 💈 **Full Grooming:**
 • Includes Basic + full-body clip or shave, basic head trim, paw shaving, and trimming of face, legs & tail
 • Breed-standard/special styles and ear cleaning are not included; final styling depends on coat condition and temperament
-• Small: RM100–110 | Medium: RM140–150 | Large: RM160–170 | XL: RM180–190
+• Small: RM100–110 / CNY RM120 | Medium: RM140–150 / CNY RM160 | Large: RM160–170 / CNY RM180 | XL: RM180–190 / CNY RM200
 • *Long fur: +RM20 for detangling*
 • After grooming is complete: 2-hour grace period, then RM5 per additional hour
 

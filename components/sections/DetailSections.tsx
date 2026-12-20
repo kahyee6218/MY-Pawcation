@@ -211,7 +211,7 @@ export const Pricing: React.FC = () => {
                                     title="Day Care"
                                     subtitle="Per 8-hour session · Fun & Socialization"
                                     data={PRICING_DATA.dogs.daycare}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                     sessionRateNote="Each started 8-hour session is charged separately. Example for a small dog: 1–8 hours = RM30 normal / RM40 peak; 9–16 hours = RM60 normal / RM80 peak. Each additional session uses the rate for your dog's size and normal or peak dates."
                                 />
                                 <PricingTable
@@ -235,7 +235,7 @@ export const Pricing: React.FC = () => {
                                     title="Basic Grooming"
                                     subtitle="Spa Day"
                                     data={PRICING_DATA.dogs.grooming}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                     footerText={PRICING_DATA.dogs.groomingNotes?.[0]}
                                 />
                             </div>
@@ -246,7 +246,7 @@ export const Pricing: React.FC = () => {
                                     title="Full Grooming"
                                     subtitle="Premium Spa Experience"
                                     data={PRICING_DATA.dogs.fullGrooming}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                     highlight
                                     footerText={PRICING_DATA.dogs.fullGroomingNotes?.[0]}
                                     extraNote={PRICING_DATA.dogs.fullGroomingNotes?.[1]}
@@ -268,7 +268,7 @@ export const Pricing: React.FC = () => {
                                     title="Cat Day Care"
                                     subtitle="Same rates as dogs"
                                     data={PRICING_DATA.cats.daycare}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                 />
                                 <PricingTable
                                     title="Cat Boarding (Per Night)"
@@ -293,7 +293,7 @@ export const Pricing: React.FC = () => {
                                     title="Other Pets Day Care"
                                     subtitle="Dog price minus RM5"
                                     data={PRICING_DATA.otherPets.daycare}
-                                    columns={['Size', 'Normal', 'Peak']}
+                                    columns={['Size', 'Normal', 'Peak', 'CNY']}
                                 />
                                 <PricingTable
                                     title="Other Pets Boarding (Per Night)"
