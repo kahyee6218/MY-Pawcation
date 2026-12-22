@@ -44,11 +44,12 @@ mark(range('2027-01-15', '2027-01-24'), 'Thaipusam', 'Thaipusam', 'Peak');
 mark(range('2027-02-04', '2027-02-14'), 'Chinese New Year', 'CNY', 'CNY');
 mark(range('2027-02-19', '2027-02-28'), 'Nuzul Al-Quran', 'Nuzul', 'Peak');
 mark(range('2027-03-05', '2027-03-14'), 'Hari Raya Aidilfitri', 'Raya', 'Peak');
+mark(range('2027-04-29', '2027-04-30'), 'Peak', 'Peak', 'Peak');
 
 const LEGEND = [
   { label: 'Normal rate', cls: 'bg-stone-100 text-stone-500' },
   { label: 'Peak / Festive rate', cls: 'bg-brand-brown text-white' },
-  { label: 'CNY rate', cls: 'bg-red-600 text-white' },
+  { label: 'CNY rate', cls: 'bg-[#D4AF37] text-brand-dark' },
 ];
 
 export const FestiveCalendar: React.FC = () => {
@@ -74,7 +75,7 @@ export const FestiveCalendar: React.FC = () => {
 
   const tierBadge = selected
     ? selected.tier === 'CNY'
-      ? 'bg-red-600 text-white'
+      ? 'bg-[#D4AF37] text-brand-dark'
       : selected.tier === 'Peak'
         ? 'bg-brand-brown text-white'
         : 'bg-stone-200 text-stone-600'
@@ -100,7 +101,7 @@ export const FestiveCalendar: React.FC = () => {
                   onClick={() => { setActiveMonth(i); setSelectedKey(null); }}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`px-5 py-2 rounded-full text-base font-bold transition-colors duration-300 flex items-center gap-2 ${
+                  className={`px-4 sm:px-5 py-2 rounded-full text-sm sm:text-base font-bold transition-colors duration-300 flex items-center gap-2 ${
                     activeMonth === i ? 'bg-brand-green text-white shadow-md' : 'text-stone-500 hover:bg-white'
                   }`}
                 >
@@ -133,7 +134,7 @@ export const FestiveCalendar: React.FC = () => {
                 {cells.map((c) => {
                   const style = c.fest
                     ? c.fest.tier === 'CNY'
-                      ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                      ? 'bg-[#D4AF37] text-brand-dark shadow-md shadow-amber-500/30'
                       : 'bg-brand-brown text-white shadow-md shadow-brand-brown/20'
                     : 'bg-stone-100 text-stone-500 hover:bg-stone-200';
                   return (

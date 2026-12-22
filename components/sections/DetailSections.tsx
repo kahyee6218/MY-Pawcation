@@ -385,7 +385,7 @@ const PricingTable = ({ title, subtitle, data, columns, highlight = false, foote
                                 <td className="py-3 text-right text-sm font-extrabold text-brand-brown">{row.peak}</td>
                             )}
                             {row.cny && (
-                                <td className="py-3 text-right text-sm font-extrabold text-red-600">{row.cny}</td>
+                                <td className="py-3 text-right text-sm font-extrabold text-[#B8860B]">{row.cny}</td>
                             )}
                             {row.price && !row.normal && (
                                 <td className="py-3 text-right text-base font-extrabold text-brand-dark">{row.price}</td>
