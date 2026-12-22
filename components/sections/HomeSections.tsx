@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Clock, Check, ShieldCheck, MapPin, Car, Star, ExternalLink, MessageCircle, ClipboardCheck, Camera, HeartHandshake } from 'lucide-react';
-import { Button, SectionTitle, Card } from '../ui/Elements';
+import { Button, SectionTitle, Card, Reveal } from '../ui/Elements';
 import { WHY_CHOOSE_US, DAILY_ROUTINE, HYGIENE_SOP, CONTACT_INFO, PRICING_DATA } from '../../constants';
 
 export const MainHero: React.FC = () => {
@@ -142,12 +142,14 @@ export const DogBoardingPreview: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-              {PRICING_DATA.dogs.boarding.map((rate) => (
-                <div key={rate.size} className="rounded-2xl bg-white p-4 border border-brand-sand">
-                  <p className="text-xs font-bold text-stone-500">{rate.size}</p>
-                  <p className="font-display font-extrabold text-brand-dark mt-1">{rate.normal}<span className="text-xs font-semibold"> / night</span></p>
-                  <p className="text-xs text-stone-500 mt-1">Peak: {rate.peak}</p>
-                </div>
+              {PRICING_DATA.dogs.boarding.map((rate, index) => (
+                <Reveal key={rate.size} delay={index * 0.06}>
+                  <div className="rounded-2xl bg-white p-4 border border-brand-sand">
+                    <p className="text-xs font-bold text-stone-500">{rate.size}</p>
+                    <p className="font-display font-extrabold text-brand-dark mt-1">{rate.normal}<span className="text-xs font-semibold"> / night</span></p>
+                    <p className="text-xs text-stone-500 mt-1">Peak: {rate.peak}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
             <p className="text-xs text-stone-500 mt-3">Rates depend on your dog’s weight and dates. Contact us to confirm availability and the applicable rate.</p>
@@ -182,15 +184,17 @@ export const WhyChooseUs: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {WHY_CHOOSE_US.map((item, index) => (
-            <Card key={index} className="p-6 h-full hover:-translate-y-1 transition-transform duration-300">
-              <div className="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center text-brand-green mb-4">
-                <item.icon size={24} />
-              </div>
-              <h3 className="text-lg font-bold text-brand-dark mb-2">{item.title}</h3>
-              <p className="text-stone-600 leading-relaxed text-sm">
-                {item.description}
-              </p>
-            </Card>
+            <Reveal key={index} delay={index * 0.08} className="h-full">
+              <Card className="p-6 h-full hover:-translate-y-1 transition-transform duration-300">
+                <div className="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center text-brand-green mb-4">
+                  <item.icon size={24} />
+                </div>
+                <h3 className="text-lg font-bold text-brand-dark mb-2">{item.title}</h3>
+                <p className="text-stone-600 leading-relaxed text-sm">
+                  {item.description}
+                </p>
+              </Card>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -210,13 +214,13 @@ export const DailyRoutine: React.FC = () => {
             </p>
             <div className="relative border-l-4 border-brand-sand ml-4 space-y-8">
               {DAILY_ROUTINE.map((item, index) => (
-                <div key={index} className="relative pl-8">
+                <Reveal key={index} delay={index * 0.1} className="relative pl-8">
                   <div className="absolute -left-[1.35rem] top-0 w-10 h-10 bg-white border-4 border-brand-green rounded-full flex items-center justify-center">
                     <Clock size={16} className="text-brand-green" />
                   </div>
                     <h4 className="text-lg font-bold text-brand-dark mb-1">{item.title}</h4>
                   <p className="text-stone-600 font-medium text-sm">{item.activity}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -273,7 +277,7 @@ export const HowItWorks: React.FC = () => {
           <div className="hidden md:block absolute top-[2.5rem] left-[16%] right-[16%] h-0.5 bg-brand-sand/30 -z-0"></div>
 
           {/* Step 1 */}
-          <div className="text-center relative z-10">
+          <Reveal delay={0.05} className="text-center relative z-10">
             <div className="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center text-brand-dark font-extrabold text-2xl shadow-md border-4 border-brand-cream mb-6">
               1
             </div>
@@ -281,10 +285,10 @@ export const HowItWorks: React.FC = () => {
             <p className="text-stone-700 leading-relaxed px-4 text-lg font-medium">
               Send your dates, pet details and area through WhatsApp or the enquiry form.
             </p>
-          </div>
+          </Reveal>
 
           {/* Step 2 */}
-          <div className="text-center relative z-10">
+          <Reveal delay={0.15} className="text-center relative z-10">
             <div className="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center text-brand-dark font-extrabold text-2xl shadow-md border-4 border-brand-cream mb-6">
               2
             </div>
@@ -292,10 +296,10 @@ export const HowItWorks: React.FC = () => {
             <p className="text-stone-700 leading-relaxed px-4 text-lg font-medium">
               We'll confirm the slots for your requested dates.
             </p>
-          </div>
+          </Reveal>
 
           {/* Step 3 */}
-          <div className="text-center relative z-10">
+          <Reveal delay={0.25} className="text-center relative z-10">
             <div className="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center text-brand-dark font-extrabold text-2xl shadow-md border-4 border-brand-cream mb-6">
               3
             </div>
@@ -303,7 +307,7 @@ export const HowItWorks: React.FC = () => {
             <p className="text-stone-700 leading-relaxed px-4 text-lg font-medium">
               Pay 50% deposit or full payment to lock in your booking.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-10 text-center">
@@ -358,16 +362,18 @@ export const GuestExperience: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
           {GUEST_STEPS.map((step, index) => (
-            <div key={step.title} className="rounded-3xl border border-white/10 bg-white/5 p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-brand-accent text-brand-brown flex items-center justify-center">
-                  <step.icon size={24} />
+            <Reveal key={step.title} delay={index * 0.08} className="h-full">
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 h-full hover:bg-white/10 transition-colors duration-300">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-accent text-brand-brown flex items-center justify-center">
+                    <step.icon size={24} />
+                  </div>
+                  <span className="font-display font-extrabold text-brand-accent/70">0{index + 1}</span>
                 </div>
-                <span className="font-display font-extrabold text-brand-accent/70">0{index + 1}</span>
+                <h3 className="font-display font-extrabold text-xl">{step.title}</h3>
+                <p className="text-brand-cream/70 text-sm leading-relaxed mt-3">{step.description}</p>
               </div>
-              <h3 className="font-display font-extrabold text-xl">{step.title}</h3>
-              <p className="text-brand-cream/70 text-sm leading-relaxed mt-3">{step.description}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -414,41 +420,47 @@ export const LocalServiceArea: React.FC = () => {
           </div>
 
           <div className="grid gap-4">
-            <Card className="p-6 flex gap-4 items-start">
-              <div className="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
-                <MapPin size={24} />
-              </div>
-              <div>
-                <h3 className="font-display font-extrabold text-xl text-brand-dark">Sri Petaling Location</h3>
-                <p className="text-sm text-stone-600 mt-1">Visit by appointment at Endah Regal Condominium.</p>
-                <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-brand-green hover:text-brand-dark">
-                  View on Google Maps <ExternalLink size={14} />
-                </a>
-              </div>
-            </Card>
+            <Reveal delay={0.05}>
+              <Card className="p-6 flex gap-4 items-start">
+                <div className="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                  <MapPin size={24} />
+                </div>
+                <div>
+                  <h3 className="font-display font-extrabold text-xl text-brand-dark">Sri Petaling Location</h3>
+                  <p className="text-sm text-stone-600 mt-1">Visit by appointment at Endah Regal Condominium.</p>
+                  <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-brand-green hover:text-brand-dark">
+                    View on Google Maps <ExternalLink size={14} />
+                  </a>
+                </div>
+              </Card>
+            </Reveal>
 
-            <Card className="p-6 flex gap-4 items-start">
-              <div className="w-12 h-12 rounded-xl bg-brand-accent/15 text-brand-brown flex items-center justify-center shrink-0">
-                <Car size={24} />
-              </div>
-              <div>
-                <h3 className="font-display font-extrabold text-xl text-brand-dark">Klang Valley & Selangor Pet Taxi</h3>
-                <p className="text-sm text-stone-600 mt-1">Scheduled pickup and drop-off is available, with longer trips quoted by distance.</p>
-              </div>
-            </Card>
+            <Reveal delay={0.13}>
+              <Card className="p-6 flex gap-4 items-start">
+                <div className="w-12 h-12 rounded-xl bg-brand-accent/15 text-brand-brown flex items-center justify-center shrink-0">
+                  <Car size={24} />
+                </div>
+                <div>
+                  <h3 className="font-display font-extrabold text-xl text-brand-dark">Klang Valley & Selangor Pet Taxi</h3>
+                  <p className="text-sm text-stone-600 mt-1">Scheduled pickup and drop-off is available, with longer trips quoted by distance.</p>
+                </div>
+              </Card>
+            </Reveal>
 
-            <Card className="p-6 flex gap-4 items-start">
-              <div className="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
-                <Star size={24} fill="currentColor" />
-              </div>
-              <div>
-                <h3 className="font-display font-extrabold text-xl text-brand-dark">Trusted by Local Pet Parents</h3>
-                <p className="text-sm text-stone-600 mt-1">Read recent customer feedback on our verified Google profile.</p>
-                <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-brand-green hover:text-brand-dark">
-                  Read Google reviews <ExternalLink size={14} />
-                </a>
-              </div>
-            </Card>
+            <Reveal delay={0.21}>
+              <Card className="p-6 flex gap-4 items-start">
+                <div className="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center shrink-0">
+                  <Star size={24} fill="currentColor" />
+                </div>
+                <div>
+                  <h3 className="font-display font-extrabold text-xl text-brand-dark">Trusted by Local Pet Parents</h3>
+                  <p className="text-sm text-stone-600 mt-1">Read recent customer feedback on our verified Google profile.</p>
+                  <a href={CONTACT_INFO.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm font-bold text-brand-green hover:text-brand-dark">
+                    Read Google reviews <ExternalLink size={14} />
+                  </a>
+                </div>
+              </Card>
+            </Reveal>
           </div>
         </div>
       </div>

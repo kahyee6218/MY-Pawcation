@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 import { Star, Plus, Minus, Check, Dog, Cat, Scissors, Home, Info, Search, ChevronLeft, ChevronRight, ExternalLink, Heart } from 'lucide-react';
-import { SectionTitle, Card } from '../ui/Elements';
+import { SectionTitle, Card, Reveal } from '../ui/Elements';
 import { TESTIMONIALS, FAQS, PRICING_DATA, CONTACT_INFO, GOOGLE_REVIEWS } from '../../constants';
 
 export const Testimonials: React.FC = () => {
@@ -40,19 +40,21 @@ export const Testimonials: React.FC = () => {
                     {/* Review cards grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
                         {GOOGLE_REVIEWS.slice(0, 4).map((review, idx) => (
-                            <div key={idx} className="bg-white rounded-xl p-4 border border-stone-100 shadow-sm hover:shadow-md transition-shadow">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <div className="w-7 h-7 rounded-full bg-brand-green flex items-center justify-center text-white text-xs font-bold">
-                                        {review.name.charAt(0)}
+                            <Reveal key={idx} delay={idx * 0.06}>
+                                <div className="bg-white rounded-xl p-4 border border-stone-100 shadow-sm hover:shadow-md transition-shadow h-full">
+                                    <div className="flex items-center gap-2 mb-2">
+                                        <div className="w-7 h-7 rounded-full bg-brand-green flex items-center justify-center text-white text-xs font-bold">
+                                            {review.name.charAt(0)}
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-extrabold text-stone-700">{review.name}</p>
+                                            <p className="text-[10px] text-stone-400">{review.date}</p>
+                                        </div>
+                                        <div className="ml-auto text-amber-400 text-xs">★★★★★</div>
                                     </div>
-                                    <div>
-                                        <p className="text-xs font-extrabold text-stone-700">{review.name}</p>
-                                        <p className="text-[10px] text-stone-400">{review.date}</p>
-                                    </div>
-                                    <div className="ml-auto text-amber-400 text-xs">★★★★★</div>
+                                    <p className="text-xs text-stone-600 leading-relaxed line-clamp-3">{review.text}</p>
                                 </div>
-                                <p className="text-xs text-stone-600 leading-relaxed line-clamp-3">{review.text}</p>
-                            </div>
+                            </Reveal>
                         ))}
                     </div>
 
@@ -318,15 +320,17 @@ export const Pricing: React.FC = () => {
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {PRICING_DATA.addons.map((addon, idx) => (
-                                <div key={idx} className="flex flex-col gap-1 p-3 bg-brand-cream rounded-xl">
-                                    <div className="flex justify-between items-center gap-2">
-                                        <span className="text-stone-700 font-medium text-xs">{addon.service}</span>
-                                        <span className="font-bold text-brand-green text-xs shrink-0">{addon.price}</span>
+                                <Reveal key={idx} delay={idx * 0.06}>
+                                    <div className="flex flex-col gap-1 p-3 bg-brand-cream rounded-xl h-full">
+                                        <div className="flex justify-between items-center gap-2">
+                                            <span className="text-stone-700 font-medium text-xs">{addon.service}</span>
+                                            <span className="font-bold text-brand-green text-xs shrink-0">{addon.price}</span>
+                                        </div>
+                                        {addon.note && (
+                                            <span className="text-stone-500 text-[11px] leading-snug">{addon.note}</span>
+                                        )}
                                     </div>
-                                    {addon.note && (
-                                        <span className="text-stone-500 text-[11px] leading-snug">{addon.note}</span>
-                                    )}
-                                </div>
+                                </Reveal>
                             ))}
                         </div>
                     </div>

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Instagram, ExternalLink } from 'lucide-react';
 import { CONTACT_INFO } from '../../constants';
+import { Reveal } from '../ui/Elements';
 
 const IG_POSTS = [
     { id: 1, image: '/assets/ig_post_1.jpg' },
@@ -41,20 +42,21 @@ export const InstagramFeed: React.FC = () => {
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                     {IG_POSTS.map((post) => (
-                        <div
-                            key={post.id}
-                            className="group relative aspect-square rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer"
-                            onClick={() => window.open(CONTACT_INFO.instagram, '_blank')}
-                        >
-                            <img
-                                src={post.image}
-                                alt={`My Pawcation pet boarding guest ${post.id}`}
-                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                            />
-                            <div className="absolute inset-0 bg-brand-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-bold">
-                                View on Instagram <ExternalLink size={18} />
+                        <Reveal key={post.id} delay={post.id * 0.05}>
+                            <div
+                                className="group relative aspect-square rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                                onClick={() => window.open(CONTACT_INFO.instagram, '_blank')}
+                            >
+                                <img
+                                    src={post.image}
+                                    alt={`My Pawcation pet boarding guest ${post.id}`}
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                />
+                                <div className="absolute inset-0 bg-brand-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-bold">
+                                    View on Instagram <ExternalLink size={18} />
+                                </div>
                             </div>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
 
