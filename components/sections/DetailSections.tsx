@@ -21,7 +21,7 @@ export const Testimonials: React.FC = () => {
     };
 
     return (
-        <section id="reviews" className="py-16 bg-white scroll-mt-24 overflow-hidden">
+        <section id="reviews" className="py-12 bg-white scroll-mt-24 overflow-hidden">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionTitle title="Happy Tails" subtitle="Google & WhatsApp Reviews" />
                 
@@ -441,7 +441,7 @@ export const FAQ: React.FC = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section id="faq" className="py-16 bg-brand-cream/30 scroll-mt-32">
+        <section id="faq" className="py-12 bg-brand-cream/30 scroll-mt-32">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionTitle title="Common Questions" subtitle="FAQ" />
 

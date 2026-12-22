@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CalendarDays, ArrowRight } from 'lucide-react';
 import { SectionTitle } from '../ui/Elements';
 
@@ -7,9 +8,10 @@ type Tier = 'Normal' | 'Peak' | 'CNY';
 type FestiveInfo = { festival: string; short: string; tier: Tier };
 
 const MONTHS = [
-  { year: 2027, month: 0, label: 'January 2027' },
-  { year: 2027, month: 1, label: 'February 2027' },
-  { year: 2027, month: 2, label: 'March 2027' },
+  { year: 2027, month: 0, label: 'January' },
+  { year: 2027, month: 1, label: 'February' },
+  { year: 2027, month: 2, label: 'March' },
+  { year: 2027, month: 3, label: 'April' },
 ];
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -79,102 +81,134 @@ export const FestiveCalendar: React.FC = () => {
     : '';
 
   return (
-    <section id="festive-calendar" className="py-16 bg-white scroll-mt-24">
+    <section id="festive-calendar" className="py-12 bg-gradient-to-b from-white to-brand-cream/40 scroll-mt-24 overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle title="Festive Calendar" subtitle="Know When Peak & CNY Rates Apply" />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <SectionTitle title="Festive Calendar" subtitle="2027 Peak & CNY Dates" />
 
-        {/* Month tabs */}
-        <div className="flex justify-center mb-8">
-          <div className="bg-brand-cream p-1 rounded-full shadow-sm inline-flex flex-wrap justify-center">
-            {MONTHS.map((m, i) => (
-              <button
-                key={m.label}
-                onClick={() => { setActiveMonth(i); setSelectedKey(null); }}
-                className={`px-5 py-2 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2 ${
-                  activeMonth === i ? 'bg-brand-green text-white shadow-md' : 'text-stone-500 hover:bg-white'
-                }`}
-              >
-                <CalendarDays size={15} />
-                {m.label.replace(' 2027', '')}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Calendar */}
-        <div className="max-w-lg mx-auto">
-          <div className="grid grid-cols-7 gap-1.5 mb-1.5">
-            {WEEKDAYS.map((w) => (
-              <div key={w} className="text-center text-[10px] font-extrabold uppercase tracking-wider text-stone-400 py-1">
-                {w}
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-7 gap-1.5">
-            {cells.map((c) => {
-              const base = 'relative h-12 sm:h-14 rounded-xl text-sm font-bold flex flex-col items-center justify-center transition-all duration-150';
-              const style = c.fest
-                ? c.fest.tier === 'CNY'
-                  ? 'bg-red-600 text-white shadow-sm hover:scale-[1.04]'
-                  : 'bg-brand-brown text-white shadow-sm hover:scale-[1.04]'
-                : 'bg-stone-100 text-stone-500 hover:bg-stone-200';
-              return (
-                <button
-                  key={c.key}
-                  onClick={() => setSelectedKey(c.key)}
-                  className={`${base} ${style} ${!c.inMonth ? 'opacity-30' : ''} ${
-                    selectedKey === c.key ? 'ring-2 ring-brand-green ring-offset-2' : ''
+          {/* Month tabs */}
+          <div className="flex justify-center mb-8">
+            <div className="bg-brand-cream p-1 rounded-full shadow-sm inline-flex flex-wrap justify-center gap-1">
+              {MONTHS.map((m, i) => (
+                <motion.button
+                  key={m.label}
+                  onClick={() => { setActiveMonth(i); setSelectedKey(null); }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`px-5 py-2 rounded-full text-base font-bold transition-colors duration-300 flex items-center gap-2 ${
+                    activeMonth === i ? 'bg-brand-green text-white shadow-md' : 'text-stone-500 hover:bg-white'
                   }`}
                 >
-                  <span>{c.d.getDate()}</span>
-                  {c.fest && (
-                    <span className="text-[8px] leading-none mt-0.5 px-0.5 truncate max-w-full">{c.fest.short}</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Legend */}
-          <div className="flex flex-wrap justify-center gap-3 mt-6">
-            {LEGEND.map((l) => (
-              <div key={l.label} className="flex items-center gap-2 text-xs font-semibold text-stone-600">
-                <span className={`w-4 h-4 rounded-md ${l.cls}`} />
-                {l.label}
-              </div>
-            ))}
-          </div>
-
-          {/* Selected date panel */}
-          {selectedDate && selected && (
-            <div className="mt-6 rounded-2xl border border-brand-sand bg-brand-cream p-5 text-center animate-fade-in">
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="font-display font-extrabold text-brand-dark text-base">
-                  {selectedDate.toLocaleDateString('en-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                </span>
-                <span className={`text-[11px] font-bold px-3 py-1 rounded-full ${tierBadge}`}>
-                  {selected.tier === 'CNY' ? 'CNY rate' : selected.tier === 'Peak' ? `${selected.festival} · Peak rate` : 'Normal rate'}
-                </span>
-              </div>
-              <p className="text-sm text-stone-600 mt-2">
-                {selected.tier === 'CNY'
-                  ? 'Chinese New Year pricing applies on this date.'
-                  : selected.tier === 'Peak'
-                    ? `${selected.festival} festive / peak pricing applies on this date.`
-                    : 'Standard (normal) pricing applies on this date.'}
-              </p>
-              <a href="#pricing" className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-brand-green hover:text-brand-brown transition-colors">
-                See full price list <ArrowRight size={14} />
-              </a>
+                  <CalendarDays size={16} />
+                  {m.label}
+                </motion.button>
+              ))}
             </div>
-          )}
-        </div>
+          </div>
 
-        {/* Note */}
-        <p className="text-center text-xs text-stone-400 mt-8 max-w-2xl mx-auto">
-          Festive / peak periods are charged on a weekly basis. Coloured dates indicate peak or CNY rates; plain dates are at the normal rate.
-        </p>
+          {/* Calendar */}
+          <div className="max-w-md mx-auto">
+            <div className="grid grid-cols-7 gap-1 mb-1">
+              {WEEKDAYS.map((w) => (
+                <div key={w} className="text-center text-[11px] font-extrabold uppercase tracking-wider text-stone-400 py-1">
+                  {w}
+                </div>
+              ))}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={mon.label}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+                className="grid grid-cols-7 gap-1"
+              >
+                {cells.map((c) => {
+                  const style = c.fest
+                    ? c.fest.tier === 'CNY'
+                      ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                      : 'bg-brand-brown text-white shadow-md shadow-brand-brown/20'
+                    : 'bg-stone-100 text-stone-500 hover:bg-stone-200';
+                  return (
+                    <motion.button
+                      key={c.key}
+                      onClick={() => setSelectedKey(c.key)}
+                      whileHover={{ scale: 1.1, y: -2 }}
+                      whileTap={{ scale: 0.9 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+                      className={`relative h-12 sm:h-14 rounded-xl text-base sm:text-lg font-extrabold flex flex-col items-center justify-center leading-none ${
+                        !c.inMonth ? 'opacity-30' : ''
+                      } ${style} ${
+                        selectedKey === c.key ? 'ring-2 ring-brand-green ring-offset-2' : ''
+                      }`}
+                    >
+                      <span>{c.d.getDate()}</span>
+                      {c.fest && (
+                        <span className="text-[9px] sm:text-[10px] font-bold leading-none mt-1 px-1 truncate max-w-full">
+                          {c.fest.short}
+                        </span>
+                      )}
+                    </motion.button>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Legend */}
+            <div className="flex flex-wrap justify-center gap-3 mt-6">
+              {LEGEND.map((l) => (
+                <div key={l.label} className="flex items-center gap-2 text-xs font-semibold text-stone-600">
+                  <span className={`w-4 h-4 rounded-md ${l.cls}`} />
+                  {l.label}
+                </div>
+              ))}
+            </div>
+
+            {/* Selected date panel */}
+            <AnimatePresence>
+              {selectedDate && selected && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                  className="mt-6 rounded-2xl border border-brand-sand bg-brand-cream p-5 text-center"
+                >
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <span className="font-display font-extrabold text-brand-dark text-base">
+                      {selectedDate.toLocaleDateString('en-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                    </span>
+                    <span className={`text-[11px] font-bold px-3 py-1 rounded-full ${tierBadge}`}>
+                      {selected.tier === 'CNY' ? 'CNY rate' : selected.tier === 'Peak' ? `${selected.festival} · Peak rate` : 'Normal rate'}
+                    </span>
+                  </div>
+                  <p className="text-sm text-stone-600 mt-2">
+                    {selected.tier === 'CNY'
+                      ? 'Chinese New Year pricing applies on this date.'
+                      : selected.tier === 'Peak'
+                        ? `${selected.festival} festive / peak pricing applies on this date.`
+                        : 'Standard (normal) pricing applies on this date.'}
+                  </p>
+                  <a href="#pricing" className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-brand-green hover:text-brand-brown transition-colors">
+                    See full price list <ArrowRight size={14} />
+                  </a>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Note */}
+          <p className="text-center text-xs text-stone-400 mt-8 max-w-2xl mx-auto">
+            Festive / peak periods are charged on a weekly basis. Coloured dates indicate peak or CNY rates; plain dates are at the normal rate.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { motion } from 'framer-motion';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'white';
@@ -46,9 +47,15 @@ export const Button: React.FC<ButtonProps> = ({
 };
 
 export const SectionTitle: React.FC<{ title: string; subtitle?: string; centered?: boolean }> = ({ title, subtitle, centered = true }) => (
-  <div className={`mb-16 ${centered ? 'text-center' : ''}`}>
+  <motion.div
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: '-60px' }}
+    transition={{ duration: 0.55, ease: 'easeOut' }}
+    className={`mb-8 ${centered ? 'text-center' : ''}`}
+  >
     {subtitle && (
-      <span className="inline-block py-1 px-4 rounded-full bg-brand-green/10 text-brand-green text-sm font-bold uppercase tracking-widest mb-4">
+      <span className="inline-block py-1.5 px-5 rounded-full bg-brand-green/10 text-brand-green text-base font-bold uppercase tracking-widest mb-4">
         {subtitle}
       </span>
     )}
@@ -56,7 +63,7 @@ export const SectionTitle: React.FC<{ title: string; subtitle?: string; centered
       {title}
     </h2>
     <div className={`h-1.5 w-24 bg-brand-accent rounded-full ${centered ? 'mx-auto' : ''}`} />
-  </div>
+  </motion.div>
 );
 
 export const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
