@@ -24,6 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Why Us', href: '#why-us' },
   { label: 'Experience', href: '#guest-experience' },
   { label: 'Areas', href: '#service-area' },
+  { label: 'Calendar', href: '#festive-calendar' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ];
