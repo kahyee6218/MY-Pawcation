@@ -49,7 +49,7 @@ mark(range('2027-04-29', '2027-04-30'), 'Peak', 'Peak', 'Peak');
 const LEGEND = [
   { label: 'Normal rate', cls: 'bg-stone-100 text-stone-500' },
   { label: 'Peak / Festive rate', cls: 'bg-brand-brown text-white' },
-  { label: 'CNY rate', cls: 'bg-[#D4AF37] text-brand-dark' },
+  { label: 'CNY rate', cls: 'bg-[#FFD700] text-brand-dark' },
 ];
 
 export const FestiveCalendar: React.FC = () => {
@@ -75,7 +75,7 @@ export const FestiveCalendar: React.FC = () => {
 
   const tierBadge = selected
     ? selected.tier === 'CNY'
-      ? 'bg-[#D4AF37] text-brand-dark'
+      ? 'bg-[#FFD700] text-brand-dark'
       : selected.tier === 'Peak'
         ? 'bg-brand-brown text-white'
         : 'bg-stone-200 text-stone-600'
@@ -134,7 +134,7 @@ export const FestiveCalendar: React.FC = () => {
                 {cells.map((c) => {
                   const style = c.fest
                     ? c.fest.tier === 'CNY'
-                      ? 'bg-[#D4AF37] text-brand-dark shadow-md shadow-amber-500/30'
+                      ? 'bg-[#FFD700] text-brand-dark shadow-md shadow-yellow-500/40'
                       : 'bg-brand-brown text-white shadow-md shadow-brand-brown/20'
                     : 'bg-stone-100 text-stone-500 hover:bg-stone-200';
                   return (
